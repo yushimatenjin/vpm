@@ -1,11 +1,9 @@
-name: Build and Deploy VPM Listing
+name: Build and Deploy VPM & Pages
 
 on:
   push:
     branches:
       - main
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout listing repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -29,10 +27,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Build VPM listing (index.json & portal)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/build-listing.mjs
+      - name: Build VPM zip, index.json, and Pages site
+        run: node scripts/build-vpm-site.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
