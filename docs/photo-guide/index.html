@@ -3,121 +3,173 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>yushimatenjin VRChat Tools — Photo Guide / Avatar Gimmick / VR Sleep</title>
+  <title>Documentation — VRC Photo Guide / Avatar Gimmick / VR Sleep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg: #080d18; --panel: rgba(15, 23, 42, 0.78); --border: rgba(56, 232, 255, 0.22);
-      --cyan: #38E8FF; --violet: #B38CFF; --indigo: #8B9CFF; --text: #f1f5f9; --muted: #94a3b8;
+      --bg: #F7F6F2;
+      --fg: #111111;
+      --muted: #5C5B57;
+      --line: #D8D6CF;
+      --accent: #D9381E;
+      --surface: #EFECE5;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: 'Noto Sans JP', sans-serif; color: var(--text);
-      background: radial-gradient(circle at 20% 0%, #172544 0%, #080d18 55%, #050811 100%);
-      line-height: 1.7;
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: 'Noto Sans JP', sans-serif; line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px 80px; }
-    .hero { text-align: center; padding: 20px 0 36px; }
-    .badge {
-      display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(56,232,255,0.12); border: 1px solid rgba(56,232,255,0.4); color: var(--cyan); margin-bottom: 14px;
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px 96px; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 16px; border-bottom: 1px solid var(--fg); font-size: 12px;
     }
-    h1 { margin: 0 0 12px; font-size: clamp(26px, 4.5vw, 40px); font-weight: 800; }
-    .lead { max-width: 660px; margin: 0 auto 26px; color: #cbd5e1; font-size: 15px; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .topbar a { color: var(--fg); text-decoration: none; }
+    .topbar a:hover { color: var(--accent); }
+
+    header { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { margin: 0 0 18px; font-size: clamp(28px, 4.5vw, 44px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 28px; max-width: 640px; color: var(--muted); font-size: 15px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 12px;
-      font-weight: 700; font-size: 14px; text-decoration: none;
+      display: inline-block; padding: 11px 20px; border: 1px solid var(--fg);
+      text-decoration: none; font-size: 13px; font-weight: 700; color: var(--fg);
     }
-    .btn-primary { background: linear-gradient(135deg, #22d3ee, #3b82f6); color: #04101d; }
-    .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid rgba(255,255,255,0.18); }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 32px 0; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    .card h2 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
-    .pkg-id { font-family: monospace; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .card ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 14px; }
-    .section-title { font-size: 20px; margin: 40px 0 14px; border-left: 4px solid var(--cyan); padding-left: 12px; }
-    table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; font-size: 14px; }
-    th, td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
-    th { background: rgba(56,232,255,0.08); color: var(--cyan); font-weight: 700; }
-    footer { margin-top: 52px; text-align: center; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--cyan); text-decoration: none; }
+    .btn.primary { background: var(--fg); color: var(--bg); }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn:hover { background: var(--surface); }
+
+    .section-head {
+      padding: 44px 0 12px; border-bottom: 1px solid var(--fg);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .section-head h2 { margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .section-head span { font-size: 12px; color: var(--muted); }
+
+    .spec-row {
+      display: grid; grid-template-columns: 240px 1fr; gap: 28px;
+      padding: 24px 0; border-bottom: 1px solid var(--line);
+    }
+    .spec-title { font-weight: 700; font-size: 17px; }
+    .spec-id { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .spec-list { margin: 0; padding-left: 18px; font-size: 14px; color: #2B2B29; }
+    .spec-list li { margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover td { background: var(--surface); }
+
+    footer {
+      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--fg); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .spec-row { grid-template-columns: 1fr; gap: 10px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <div class="badge">Free / MIT · Modular Avatar &amp; NDMF Non-Destructive</div>
-      <h1>VRC Photo Guide / Avatar Gimmick / VR Sleep</h1>
+    <nav class="topbar mono">
+      <a href="../">← VPM INDEX</a>
+      <a href="https://github.com/yushimatenjin/vpm">github.com/yushimatenjin/vpm</a>
+    </nav>
+
+    <header>
+      <div class="kicker mono">Documentation · Non-Destructive MA / NDMF Packages</div>
+      <h1>撮影構図・アバター操作・VR睡眠を、<br/>必要な分だけ非破壊で。</h1>
       <p class="lead">
-        写真撮影の構図ガイド・アバター撮影操作ギミック・VR睡眠サポートを、必要なものだけ個別に導入できる3つの VPM パッケージとして公開しています。
+        3つの独立した VPM パッケージとして構成されています。1つだけでも、すべて同時導入しても競合せず動作します。
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fyushimatenjin.github.io%2Fvpm%2Findex.json">Add to VCC</a>
-        <a class="btn btn-secondary" href="../">VPM リポジトリ一覧</a>
-        <a class="btn btn-secondary" href="https://github.com/yushimatenjin/vpm">GitHub</a>
+      <div class="actions">
+        <a class="btn primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fyushimatenjin.github.io%2Fvpm%2Findex.json">Add to VCC</a>
+        <a class="btn" href="../">パッケージ一覧へ戻る</a>
       </div>
     </header>
 
-    <section class="cards">
-      <div class="card">
-        <h2><span class="dot" style="background:var(--cyan)"></span>1. VRC Photo Guide</h2>
-        <div class="pkg-id">com.yushimatenjin.photo-guide</div>
-        <ul>
-          <li>12種の構図レシピ（MVP 3種含む）</li>
-          <li>三分割グリッド・距離リング（0.8m / 1.5m / 3.0m）</li>
-          <li>カメラ高さマーカー・指示プレート</li>
-          <li>3-2-1 カウントダウン &amp; ツーショット同期</li>
-          <li><code>IsLocal</code> 限定表示（他者には非表示）</li>
+    <section>
+      <div class="section-head">
+        <h2 class="mono">01 / Packages Specification</h2>
+        <span class="mono">3 Standalone Modules</span>
+      </div>
+
+      <div class="spec-row">
+        <div>
+          <div class="spec-title">VRC Photo Guide</div>
+          <div class="spec-id mono">com.yushimatenjin.photo-guide</div>
+        </div>
+        <ul class="spec-list">
+          <li>構図レシピ 12種（MVP代表3種：おはツイ縦 / 顔アップ / 全身）</li>
+          <li>三分割グリッド・距離リング（0.8m / 1.5m / 3.0m）・カメラ高さマーカー・指示プレート</li>
+          <li>3-2-1 カウントダウンおよびツーショット Contact 同期</li>
+          <li><code>IsLocal</code> 制御により自分にのみ表示（ガイド表示トグルは Local 専用 0 bit）</li>
         </ul>
       </div>
-      <div class="card">
-        <h2><span class="dot" style="background:var(--violet)"></span>2. VRC Avatar Photo Gimmick</h2>
-        <div class="pkg-id">com.yushimatenjin.avatar-photo-gimmick</div>
-        <ul>
-          <li>表情ロック（ブレンドシェイプ自動マッピング）</li>
-          <li>平行視線ロック（寄り目防止・Gestureレイヤー）</li>
-          <li>手の形プリセット6種（ピース / 猫手 / ハート等）</li>
-          <li>PhysBone 時間停止（揺れ物固定）</li>
+
+      <div class="spec-row">
+        <div>
+          <div class="spec-title">VRC Avatar Photo Gimmick</div>
+          <div class="spec-id mono">com.yushimatenjin.avatar-photo-gimmick</div>
+        </div>
+        <ul class="spec-list">
+          <li>表情ロック（ブレンドシェイプ自動マッピング対応）</li>
+          <li>平行視線ロック（寄り撮影時の寄り目防止・Gesture レイヤー）</li>
+          <li>手の形プリセット 6種（ピース / 猫手 / ハート / パー / グー / 指差し）</li>
+          <li>PhysBone 時間停止（髪・スカート等の揺れ物固定）</li>
         </ul>
       </div>
-      <div class="card">
-        <h2><span class="dot" style="background:var(--indigo)"></span>3. VRC Sleep Support</h2>
-        <div class="pkg-id">com.yushimatenjin.vr-sleep</div>
-        <ul>
-          <li>移動固定ロック（Actionレイヤー）</li>
-          <li>睡眠アニメーション簡単登録（最大4スロット）</li>
-          <li>自分だけの明るさ調整（ローカル調光 / Synced 0 bit）</li>
+
+      <div class="spec-row">
+        <div>
+          <div class="spec-title">VRC Sleep Support</div>
+          <div class="spec-id mono">com.yushimatenjin.vr-sleep</div>
+        </div>
+        <ul class="spec-list">
+          <li>移動固定ロック（Action レイヤーによる Locomotion 制御）</li>
+          <li>睡眠アニメーション簡単登録（最大4スロット・Action レイヤー自動生成）</li>
+          <li>自分だけの明るさ調整（Head 基準 12 tris ローカル調光 / Radial Puppet / Synced 0 bit）</li>
         </ul>
       </div>
     </section>
 
-    <h2 class="section-title">VRC Photo Guide 収録レシピ（12種）</h2>
-    <table>
-      <thead>
-        <tr><th>ID</th><th>レシピ名</th><th>距離</th><th>高さ</th><th>比率</th><th>ポイント</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>01</td><td>おはツイ縦・バストアップ</td><td>1.5m</td><td>目線</td><td>9:16</td><td>三分割上交点に顔・絞り20-25で背景ぼかし</td></tr>
-        <tr><td>02</td><td>顔アップ寄り</td><td>0.8m</td><td>目線</td><td>9:16</td><td>平行視線ON・頬の赤みが映える距離</td></tr>
-        <tr><td>03</td><td>全身・余白なし</td><td>3.0m</td><td>腰</td><td>9:16</td><td>頭上に余白を作らず足先まで枠いっぱい</td></tr>
-        <tr><td>04</td><td>座り・膝抱え</td><td>1.5m</td><td>ロー</td><td>16:9</td><td>左三分割配置・右側に背景の抜け</td></tr>
-        <tr><td>05</td><td>寝転び・上から</td><td>0.8m</td><td>俯瞰</td><td>16:9</td><td>眠そう表情＋髪PB固定</td></tr>
-        <tr><td>06</td><td>ツーショット</td><td>3.0m</td><td>胸</td><td>16:9</td><td>2人の距離合わせ＋3-2-1 Contact同期</td></tr>
-        <tr><td>07</td><td>逆光・夕景</td><td>3.0m</td><td>胸</td><td>16:9</td><td>輪郭光を拾い顔は影に落とさない角度</td></tr>
-        <tr><td>08</td><td>ローアングル決め</td><td>1.5m</td><td>ロー</td><td>9:16</td><td>足元から見上げて脚長＆迫力</td></tr>
-        <tr><td>09</td><td>近接パース</td><td>0.8m</td><td>目線</td><td>1:1</td><td>手をカメラへ突き出す魚眼風パース</td></tr>
-        <tr><td>10</td><td>後ろ姿・振り向き</td><td>1.5m</td><td>目線</td><td>9:16</td><td>肩越し振り向き＋髪流れ固定</td></tr>
-        <tr><td>11</td><td>手元・小物見せ</td><td>0.8m</td><td>胸</td><td>1:1</td><td>ピントを手元に合わせて顔は軽くボケ</td></tr>
-        <tr><td>12</td><td>日常ワンシーン</td><td>1.5m</td><td>胸</td><td>16:9</td><td>目線を外して物語感を演出</td></tr>
-      </tbody>
-    </table>
+    <section>
+      <div class="section-head">
+        <h2 class="mono">02 / Composition Recipes</h2>
+        <span class="mono">12 Built-in Presets</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Recipe</th><th>Dist</th><th>Height</th><th>Ratio</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">01</td><td>おはツイ縦・バストアップ</td><td class="mono">1.5m</td><td>目線</td><td class="mono">9:16</td><td>三分割上交点に顔・絞り20-25で背景ぼかし</td></tr>
+          <tr><td class="mono">02</td><td>顔アップ寄り</td><td class="mono">0.8m</td><td>目線</td><td class="mono">9:16</td><td>平行視線ON・頬の赤みが映える距離</td></tr>
+          <tr><td class="mono">03</td><td>全身・余白なし</td><td class="mono">3.0m</td><td>腰</td><td class="mono">9:16</td><td>頭上に余白を作らず足先まで枠いっぱい</td></tr>
+          <tr><td class="mono">04</td><td>座り・膝抱え</td><td class="mono">1.5m</td><td>ロー</td><td class="mono">16:9</td><td>左三分割配置・右側に背景の抜け</td></tr>
+          <tr><td class="mono">05</td><td>寝転び・上から</td><td class="mono">0.8m</td><td>俯瞰</td><td class="mono">16:9</td><td>眠そう表情＋髪PB固定</td></tr>
+          <tr><td class="mono">06</td><td>ツーショット</td><td class="mono">3.0m</td><td>胸</td><td class="mono">16:9</td><td>2人の距離合わせ＋3-2-1 Contact同期</td></tr>
+          <tr><td class="mono">07</td><td>逆光・夕景</td><td class="mono">3.0m</td><td>胸</td><td class="mono">16:9</td><td>輪郭光を拾い顔は影に落とさない角度</td></tr>
+          <tr><td class="mono">08</td><td>ローアングル決め</td><td class="mono">1.5m</td><td>ロー</td><td class="mono">9:16</td><td>足元から見上げて脚長＆迫力</td></tr>
+          <tr><td class="mono">09</td><td>近接パース</td><td class="mono">0.8m</td><td>目線</td><td class="mono">1:1</td><td>手をカメラへ突き出す魚眼風パース</td></tr>
+          <tr><td class="mono">10</td><td>後ろ姿・振り向き</td><td class="mono">1.5m</td><td>目線</td><td class="mono">9:16</td><td>肩越し振り向き＋髪流れ固定</td></tr>
+          <tr><td class="mono">11</td><td>手元・小物見せ</td><td class="mono">0.8m</td><td>胸</td><td class="mono">1:1</td><td>ピントを手元に合わせて顔は軽くボケ</td></tr>
+          <tr><td class="mono">12</td><td>日常ワンシーン</td><td class="mono">1.5m</td><td>胸</td><td class="mono">16:9</td><td>目線を外して物語感を演出</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-    <footer>
-      <a href="https://github.com/yushimatenjin/vpm">yushimatenjin/vpm</a> · MIT License
+    <footer class="mono">
+      <div>yushimatenjin VPM Repository</div>
+      <div><a href="../">Back to Index</a> · MIT License</div>
     </footer>
   </div>
 </body>
