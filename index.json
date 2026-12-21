@@ -1,0 +1,44 @@
+{
+  "name": "yushimatenjin VPM Repository",
+  "author": "yushimatenjin",
+  "url": "https://yushimatenjin.github.io/vpm/index.json",
+  "id": "com.yushimatenjin.vpm",
+  "packages": {
+    "com.yushimatenjin.photo-guide": {
+      "versions": {
+        "0.1.0": {
+          "name": "com.yushimatenjin.photo-guide",
+          "displayName": "VRC Photo Guide & Sleep Support",
+          "version": "0.1.0",
+          "unity": "2022.3",
+          "description": "VRChat写真撮影＆VR睡眠サポートアイテム。構図レシピ一括セット（三分割グリッド・距離リング・高さマーカー・撮影指示）、アバター操作ギミック、VR睡眠（移動固定・睡眠ポーズ・ローカル明るさ調整）、統一Spriteアイコンデザインシステム搭載（Modular Avatar / NDMF非破壊対応）。",
+          "author": {
+            "name": "yushimatenjin",
+            "url": "https://github.com/yushimatenjin"
+          },
+          "license": "MIT",
+          "licensesUrl": "https://github.com/yushimatenjin/vpm/blob/main/packages/com.yushimatenjin.photo-guide/LICENSE",
+          "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
+          "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
+          "url": "https://yushimatenjin.github.io/vpm/zips/com.yushimatenjin.photo-guide-0.1.0.zip",
+          "zipSHA256": "17cdbf833653c0678e11c32c2016d8fa0b9829e0836ca4bfa5f77a025b3eb243",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.7.0",
+            "nadena.dev.modular-avatar": ">=1.10.0",
+            "nadena.dev.ndmf": ">=1.6.0"
+          },
+          "keywords": [
+            "vrchat",
+            "avatar",
+            "photo",
+            "camera",
+            "composition",
+            "vr-sleep",
+            "modular-avatar",
+            "ndmf"
+          ]
+        }
+      }
+    }
+  }
+}

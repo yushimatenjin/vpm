@@ -15,7 +15,7 @@ const rootDir = process.cwd();
 const sourcePath = path.join(rootDir, "source.json");
 const packagesDir = path.join(rootDir, "packages");
 const docsDir = path.join(rootDir, "docs");
-const outDir = path.join(rootDir, "_site");
+const outDir = rootDir;
 const zipsDir = path.join(outDir, "zips");
 
 function escapeHtml(str) {
@@ -155,7 +155,6 @@ function main() {
   const source = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
   const baseUrl = source.url.replace(/\/index\.json$/, "");
 
-  fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(zipsDir, { recursive: true });
 
   const packages = {};
@@ -199,6 +198,7 @@ function main() {
 
   fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(listing, null, 2), "utf8");
   fs.writeFileSync(path.join(outDir, "index.html"), buildPortalHtml(source, listing), "utf8");
+  fs.writeFileSync(path.join(outDir, ".nojekyll"), "", "utf8");
   console.log(`Built all-in-one VPM site (${Object.keys(packages).length} package(s)) -> ${outDir}`);
 }
 
