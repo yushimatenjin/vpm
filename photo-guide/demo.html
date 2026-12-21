@@ -12,7 +12,8 @@
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
-        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.2/lib/three-vrm.module.min.js"
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.2/lib/three-vrm.module.min.js",
+        "@pixiv/three-vrm-animation": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm-animation@3.3.2/lib/three-vrm-animation.module.min.js"
       }
     }
   </script>
@@ -31,7 +32,6 @@
     #canvas-wrap { position: fixed; inset: 0; }
     #sleep-dimmer { position: fixed; inset: 0; pointer-events: none; z-index: 5; background: rgba(20, 10, 4, 0); transition: background 0.12s linear; }
 
-    /* カメラ視点プレビュー枠 ([V]) */
     #viewfinder-crop {
       position: fixed; inset: 0; pointer-events: none; z-index: 12; display: none;
       align-items: center; justify-content: center;
@@ -54,10 +54,9 @@
 
     #loading-badge {
       position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 35;
-      background: #111111; border: 1px solid #F7F6F2; padding: 14px 22px; font-size: 13px; font-weight: 500;
+      background: #111111; border: 1px solid #F7F6F2; padding: 14px 22px; font-size: 13px;
     }
 
-    /* 上部バー */
     .hud-top {
       position: fixed; top: 0; left: 0; right: 0; z-index: 20;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -70,9 +69,8 @@
     .tag { padding: 3px 10px; border: 1px solid rgba(255,255,255,0.24); font-size: 12px; color: #E2E0D8; }
     .tag.active { border-color: var(--accent); color: #FF8C78; }
 
-    /* 右パネル: 構図ガイド */
     #recipe-note {
-      position: fixed; right: 20px; top: 62px; z-index: 20; width: 272px;
+      position: fixed; right: 20px; top: 62px; z-index: 20; width: 268px;
       background: rgba(17, 17, 17, 0.90); border: 1px solid rgba(255,255,255,0.24);
       padding: 16px; font-size: 13px; line-height: 1.7;
     }
@@ -87,54 +85,15 @@
     }
     #shot-diagram-label { font-size: 11px; color: var(--muted); }
 
-    /* 左パネル: ポーズ＆表情調整 ([P]) */
-    #bone-panel {
-      position: fixed; left: 20px; top: 62px; z-index: 20; width: 276px; max-height: calc(100vh - 130px); overflow-y: auto;
-      background: rgba(17, 17, 17, 0.92); border: 1px solid rgba(255,255,255,0.24);
-      padding: 16px; font-size: 13px; display: none;
-    }
-    #bone-panel.open { display: block; }
-    #bone-panel h3 {
-      margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #FFFFFF;
-      border-bottom: 1px solid var(--line); padding-bottom: 6px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .panel-sub { font-size: 11px; color: var(--muted); margin: 12px 0 6px; font-weight: 700; }
-    #bone-panel select {
-      width: 100%; background: #1C1F26; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
-      padding: 7px 10px; font-family: inherit; font-size: 13px; margin-bottom: 10px;
-    }
-    .axis-row { margin-bottom: 10px; }
-    .axis-row label { display: flex; justify-content: space-between; font-size: 12px; color: #E2E0D8; margin-bottom: 3px; }
-    .axis-row input[type="range"] { width: 100%; accent-color: var(--accent); }
-    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .btn-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .mini-btn {
-      background: transparent; color: #F7F6F2; border: 1px solid rgba(255,255,255,0.3);
-      padding: 7px 6px; font-size: 12px; cursor: pointer; font-family: inherit;
-    }
-    .mini-btn:hover, .mini-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-
-    /* 明るさ調整スライダー */
     #dimmer-bar {
       position: fixed; left: 20px; bottom: 64px; z-index: 30;
       background: rgba(17, 17, 17, 0.92); border: 1px solid rgba(255,255,255,0.26);
-      padding: 14px 16px; width: 276px; display: none;
+      padding: 14px 16px; width: 268px; display: none;
     }
     #dimmer-bar.show { display: block; }
     #dimmer-bar label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; font-weight: 700; }
     #dimmer-bar input[type="range"] { width: 100%; accent-color: var(--accent); }
 
-    /* カウントダウン */
-    #countdown-overlay {
-      position: fixed; inset: 0; z-index: 25; pointer-events: none;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 96px; font-weight: 700; color: #FFFFFF;
-      text-shadow: 0 4px 24px rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.15s;
-    }
-    #countdown-overlay.show { opacity: 1; }
-
-    /* 下部操作バー */
     .hud-bottom {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -150,7 +109,6 @@
     .hud-btn.primary { background: #F7F6F2; color: #111111; border-color: #F7F6F2; }
     .hud-btn:hover, .hud-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
 
-    /* ラジアルメニュー (Rキー) */
     #radial-backdrop {
       position: fixed; inset: 0; z-index: 40; display: none;
       align-items: center; justify-content: center; background: rgba(10, 11, 14, 0.38);
@@ -181,7 +139,6 @@
 <body>
   <div id="canvas-wrap"></div>
   <div id="sleep-dimmer"></div>
-  <div id="countdown-overlay" class="mono">3</div>
   <div id="loading-badge">yuzuki.vrm を読み込み中...</div>
 
   <div id="viewfinder-crop">
@@ -194,62 +151,11 @@
     <div><a href="./">← ドキュメントへ戻る</a></div>
     <div class="hud-status">
       <span class="tag" id="st-recipe">構図: おはツイ縦 (1.5m)</span>
-      <span class="tag" id="st-expr">表情: 通常</span>
-      <span class="tag" id="st-sleep">姿勢: 立ち</span>
+      <span class="tag" id="st-pose">ポーズ: 立ち</span>
       <span class="tag" id="st-dim">明るさ: 0%</span>
     </div>
   </div>
 
-  <!-- ポーズ＆表情調整パネル ([P]) -->
-  <aside id="bone-panel">
-    <h3><span>ポーズ・表情調整</span><span id="bone-reset-btn" style="cursor:pointer;color:#FF7B66;font-size:12px;">リセット</span></h3>
-
-    <div class="panel-sub">表情</div>
-    <div class="btn-grid-3" id="expr-buttons">
-      <button class="mini-btn active" data-expr="neutral">通常</button>
-      <button class="mini-btn" data-expr="happy">笑顔</button>
-      <button class="mini-btn" data-expr="wink">ウインク</button>
-      <button class="mini-btn" data-expr="relaxed">眠そう</button>
-      <button class="mini-btn" data-expr="surprised">驚き</button>
-      <button class="mini-btn" data-expr="sad">困り顔</button>
-    </div>
-
-    <div class="panel-sub">ポーズプリセット</div>
-    <div class="btn-grid">
-      <button class="mini-btn" id="preset-natural">自然な立ち</button>
-      <button class="mini-btn" id="preset-selfie">自撮りポーズ</button>
-      <button class="mini-btn" id="preset-lookback">振り向き</button>
-      <button class="mini-btn" id="preset-tpose">初期化</button>
-    </div>
-
-    <div class="panel-sub">ボーンを自由に調整</div>
-    <select id="bone-select">
-      <option value="head">頭</option>
-      <option value="neck">首</option>
-      <option value="spine">背骨</option>
-      <option value="chest">胸</option>
-      <option value="leftUpperArm">左腕（肩）</option>
-      <option value="leftLowerArm">左肘</option>
-      <option value="rightUpperArm">右腕（肩）</option>
-      <option value="rightLowerArm">右肘</option>
-      <option value="leftUpperLeg">左脚</option>
-      <option value="rightUpperLeg">右脚</option>
-    </select>
-    <div class="axis-row">
-      <label><span>前後の傾き (X)</span><span class="mono" id="val-x">0°</span></label>
-      <input type="range" id="rot-x" min="-120" max="120" value="0"/>
-    </div>
-    <div class="axis-row">
-      <label><span>左右のひねり (Y)</span><span class="mono" id="val-y">0°</span></label>
-      <input type="range" id="rot-y" min="-120" max="120" value="0"/>
-    </div>
-    <div class="axis-row">
-      <label><span>横の傾き (Z)</span><span class="mono" id="val-z">0°</span></label>
-      <input type="range" id="rot-z" min="-120" max="120" value="0"/>
-    </div>
-  </aside>
-
-  <!-- 構図ガイド＆仕上がりイメージ -->
   <aside id="recipe-note">
     <div class="note-head"><span id="note-id">レシピ 01</span><span class="mono" id="note-dist">1.5m · 9:16</span></div>
     <div class="note-title" id="note-title">おはツイ縦・バストアップ</div>
@@ -257,7 +163,7 @@
       <div id="shot-diagram-label">こう撮れる（構図の目安）</div>
       <div id="shot-diagram"></div>
     </div>
-    <div id="note-body">縦(9:16)で撮る。絞り20-25で背景ぼかし。顔を上の三分割交点に置く。</div>
+    <div id="note-body">縦(9:16)で撮る。絞り20-25で背景をぼかし、顔を上の三分割交点に置きます。</div>
   </aside>
 
   <div id="dimmer-bar">
@@ -269,12 +175,10 @@
     <div>
       <span class="keycap mono">R</span>ラジアルメニュー &nbsp;
       <span class="keycap mono">V</span>カメラ視点 &nbsp;
-      <span class="keycap mono">P</span>ポーズ・表情 &nbsp;
-      <span style="color:#B0AEA6;font-size:12px;">（.vrm のドロップでアバター差し替え可）</span>
+      <span style="color:#B0AEA6;font-size:12px;">（.vrm / .vrma をドロップして差し替え可）</span>
     </div>
     <div class="btn-group">
       <button class="hud-btn" id="btn-camera-view">カメラ視点 (V)</button>
-      <button class="hud-btn" id="btn-bone-panel">ポーズ・表情 (P)</button>
       <button class="hud-btn primary" id="btn-toggle-radial">ラジアルメニュー (R)</button>
     </div>
   </div>
@@ -294,37 +198,35 @@
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
+    import { VRMAnimationLoaderPlugin, createVRMAnimationClip } from "@pixiv/three-vrm-animation";
 
     const RECIPES = {
       0: { id: 0, title: "ガイド非表示", short: "OFF", dist: 1.5, hRatio: 0.86, aspect: 9/16, ratio: "OFF", focus: [0, 0], diagram: "none", note: "構図ガイドを非表示にしています。" },
       1: { id: 1, title: "おはツイ縦・バストアップ", short: "おはツイ縦", dist: 1.5, hRatio: 0.86, aspect: 9/16, ratio: "9:16", focus: [0, 0.166], diagram: "bust", note: "縦(9:16)で撮る。絞り20-25で背景をぼかし、顔を上の三分割交点に置きます。" },
       2: { id: 2, title: "顔アップ寄り（自撮り）", short: "顔アップ", dist: 0.8, hRatio: 0.90, aspect: 9/16, ratio: "9:16", focus: [0, 0.08], diagram: "closeup", note: "距離0.8m。自撮りや頬の赤みが映える距離です。少し斜めから撮ると立体感が出ます。" },
-      3: { id: 3, title: "全身・余白なし", short: "全身", dist: 3.0, hRatio: 0.52, aspect: 9/16, ratio: "9:16", focus: [0, 0], diagram: "full", note: "頭の上に余白を作らず、カメラを腰の高さで垂直にして足先まで枠いっぱいに収めます。" },
-      6: { id: 6, title: "ツーショット", short: "2ショット", dist: 3.0, hRatio: 0.72, aspect: 16/9, ratio: "16:9", focus: [0, 0], diagram: "twoshot", note: "2人の肩が触れる距離で、左右の三分割線に1人ずつ配置します。" }
+      3: { id: 3, title: "全身・余白なし", short: "全身", dist: 3.0, hRatio: 0.52, aspect: 9/16, ratio: "9:16", focus: [0, 0], diagram: "full", note: "頭の上に余白を作らず、カメラを腰の高さで垂直にして足先まで枠いっぱいに収めます。" }
     };
 
-    const EXPR_LABELS = {
-      neutral: "通常", happy: "笑顔", wink: "ウインク", relaxed: "眠そう", surprised: "驚き", sad: "困り顔"
-    };
-
-    const POSE_LABELS = {
-      stand: "立ち", supine: "仰向け", sideLeft: "横向き(左)", sideRight: "横向き(右)", prone: "うつ伏せ"
+    const VRMA_POSES = {
+      stand:            { label: "立ち",       file: "./assets/poses/stand.vrma",            isSleep: false },
+      selfie:           { label: "自撮り",     file: "./assets/poses/selfie.vrma",           isSleep: false },
+      sleep_supine:     { label: "仰向け",     file: "./assets/poses/sleep_supine.vrma",     isSleep: true },
+      sleep_side_left:  { label: "横向き(左)", file: "./assets/poses/sleep_side_left.vrma",  isSleep: true },
+      sleep_side_right: { label: "横向き(右)", file: "./assets/poses/sleep_side_right.vrma", isSleep: true },
+      sleep_prone:      { label: "うつ伏せ",   file: "./assets/poses/sleep_prone.vrma",      isSleep: true }
     };
 
     const state = {
       recipeId: 1,
       guideVisible: true,
       cameraViewMode: false,
-      expression: "neutral",
+      poseId: "stand",
       moveLock: false,
-      sleepPose: "stand",
       dimmer: 0,
       avatarHeight: 1.45
     };
 
-    const boneRotations = {};
-
-    // === Three.js r188 ===
+    // === Three.js r188 Scene ===
     const wrap = document.getElementById("canvas-wrap");
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x16181d);
@@ -356,13 +258,49 @@
     scene.add(rimLight);
     scene.add(new THREE.GridHelper(10, 20, 0x3b3e47, 0x24272f));
 
-    // === VRM ===
-    const vrmRoot = new THREE.Group();
-    scene.add(vrmRoot);
+    // === VRM + VRMA Loader ===
     let currentVrm = null;
+    let mixer = null;
+    let activeAction = null;
+    const vrmaCache = new Map();
 
     const loader = new GLTFLoader();
     loader.register((parser) => new VRMLoaderPlugin(parser));
+    loader.register((parser) => new VRMAnimationLoaderPlugin(parser));
+
+    async function loadVrma(url) {
+      if (vrmaCache.has(url)) return vrmaCache.get(url);
+      const gltf = await loader.loadAsync(url);
+      const vrmAnim = gltf.userData.vrmAnimations?.[0];
+      if (vrmAnim) vrmaCache.set(url, vrmAnim);
+      return vrmAnim;
+    }
+
+    async function playVrmaPose(poseKey, customUrl = null, customLabel = null) {
+      if (!currentVrm || !mixer) return;
+      const meta = VRMA_POSES[poseKey];
+      const url = customUrl || meta?.file;
+      if (!url) return;
+
+      try {
+        const vrmAnim = await loadVrma(url);
+        if (!vrmAnim) return;
+        const clip = createVRMAnimationClip(vrmAnim, currentVrm);
+        const nextAction = mixer.clipAction(clip);
+        nextAction.reset();
+        nextAction.setLoop(THREE.LoopRepeat);
+        nextAction.play();
+        if (activeAction && activeAction !== nextAction) {
+          activeAction.crossFadeTo(nextAction, 0.25, true);
+        }
+        activeAction = nextAction;
+        state.poseId = customLabel ? "custom" : poseKey;
+        if (meta) state.moveLock = meta.isSleep;
+        applyStateToScene(customLabel);
+      } catch (err) {
+        console.error("VRMA load error:", err);
+      }
+    }
 
     function loadVrmFromUrl(url) {
       const badge = document.getElementById("loading-badge");
@@ -371,11 +309,11 @@
 
       loader.load(
         url,
-        (gltf) => {
+        async (gltf) => {
           const vrm = gltf.userData.vrm;
           if (!vrm) { badge.textContent = "VRM データが見つかりません"; return; }
           if (currentVrm) {
-            vrmRoot.remove(currentVrm.scene);
+            scene.remove(currentVrm.scene);
             VRMUtils.deepDispose(currentVrm.scene);
           }
           VRMUtils.removeUnnecessaryVertices(gltf.scene);
@@ -383,28 +321,34 @@
           VRMUtils.rotateVRM0(vrm);
 
           currentVrm = vrm;
-          vrmRoot.add(vrm.scene);
+          scene.add(vrm.scene);
+          mixer = new THREE.AnimationMixer(vrm.scene);
+          activeAction = null;
 
           const box = new THREE.Box3().setFromObject(vrm.scene);
           const h = box.max.y - box.min.y;
           if (h > 0.5 && h < 3.0) state.avatarHeight = h;
 
-          applyPresetPose("natural");
-          applyStateToScene();
+          await playVrmaPose("stand");
           badge.style.display = "none";
         },
         (p) => {
           if (p.total > 0) badge.textContent = `yuzuki.vrm を読み込み中... ${Math.round((p.loaded / p.total) * 100)}%`;
         },
-        () => { badge.textContent = "VRM の読み込みに失敗しました（.vrm をドロップできます）"; }
+        () => { badge.textContent = "読み込みに失敗しました（.vrm をドロップできます）"; }
       );
     }
 
+    // .vrm / .vrma ドラッグ＆ドロップ対応
     window.addEventListener("dragover", (e) => e.preventDefault());
     window.addEventListener("drop", (e) => {
       e.preventDefault();
       const file = e.dataTransfer?.files?.[0];
-      if (file && file.name.toLowerCase().endsWith(".vrm")) loadVrmFromUrl(URL.createObjectURL(file));
+      if (!file) return;
+      const lower = file.name.toLowerCase();
+      const objUrl = URL.createObjectURL(file);
+      if (lower.endsWith(".vrm")) loadVrmFromUrl(objUrl);
+      else if (lower.endsWith(".vrma")) playVrmaPose("custom", objUrl, file.name.replace(/\.vrma$/i, ""));
     });
 
     // 移動固定リング
@@ -463,9 +407,7 @@
     function renderFramingDiagram(rec) {
       const container = document.getElementById("shot-diagram");
       if (rec.id === 0) { container.innerHTML = `<div style="font-size:12px;color:#888;">ガイド非表示</div>`; return; }
-      const isWide = rec.aspect > 1;
-      const W = isWide ? 148 : 86;
-      const H = isWide ? 83 : 138;
+      const W = 86, H = 138;
       let subject = "";
       if (rec.diagram === "bust") {
         subject = `<circle cx="${W*0.5}" cy="${H*0.34}" r="14" fill="none" stroke="#F7F6F2" stroke-width="1.6"/>
@@ -475,16 +417,11 @@
         subject = `<circle cx="${W*0.5}" cy="${H*0.44}" r="24" fill="none" stroke="#F7F6F2" stroke-width="1.6"/>
                    <circle cx="${W*0.42}" cy="${H*0.42}" r="2.2" fill="#F7F6F2"/><circle cx="${W*0.58}" cy="${H*0.42}" r="2.2" fill="#F7F6F2"/>
                    <circle cx="${W*0.5}" cy="${H*0.42}" r="4" fill="none" stroke="#D9381E" stroke-width="1.5"/>`;
-      } else if (rec.diagram === "full") {
+      } else {
         subject = `<circle cx="${W*0.5}" cy="${H*0.16}" r="9" fill="none" stroke="#F7F6F2" stroke-width="1.5"/>
                    <line x1="${W*0.5}" y1="${H*0.23}" x2="${W*0.5}" y2="${H*0.62}" stroke="#F7F6F2" stroke-width="1.5"/>
                    <line x1="${W*0.5}" y1="${H*0.62}" x2="${W*0.38}" y2="${H*0.95}" stroke="#F7F6F2" stroke-width="1.5"/>
                    <line x1="${W*0.5}" y1="${H*0.62}" x2="${W*0.62}" y2="${H*0.95}" stroke="#F7F6F2" stroke-width="1.5"/>`;
-      } else {
-        subject = `<circle cx="${W*0.33}" cy="${H*0.36}" r="10" fill="none" stroke="#F7F6F2" stroke-width="1.5"/>
-                   <circle cx="${W*0.67}" cy="${H*0.36}" r="10" fill="none" stroke="#F7F6F2" stroke-width="1.5"/>
-                   <path d="M ${W*0.18} ${H} Q ${W*0.33} ${H*0.52} ${W*0.48} ${H}" fill="none" stroke="#F7F6F2" stroke-width="1.4"/>
-                   <path d="M ${W*0.52} ${H} Q ${W*0.67} ${H*0.52} ${W*0.82} ${H}" fill="none" stroke="#F7F6F2" stroke-width="1.4"/>`;
       }
       container.innerHTML = `
         <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
@@ -495,61 +432,6 @@
           <line x1="0" y1="${H*2/3}" x2="${W}" y2="${H*2/3}" stroke="rgba(247,246,242,0.25)" stroke-width="1"/>
           ${subject}
         </svg>`;
-    }
-
-    // === ポーズ＆表情 ===
-    const DEG = Math.PI / 180;
-    function setBoneDeg(boneName, x, y, z) {
-      boneRotations[boneName] = { x, y, z };
-      applyBonesToVrm();
-    }
-
-    function applyBonesToVrm() {
-      if (!currentVrm || !currentVrm.humanoid) return;
-      for (const [name, rot] of Object.entries(boneRotations)) {
-        const node = currentVrm.humanoid.getNormalizedBoneNode(name);
-        if (node) node.rotation.set(rot.x * DEG, rot.y * DEG, rot.z * DEG);
-      }
-    }
-
-    function applyPresetPose(preset) {
-      for (const k of Object.keys(boneRotations)) boneRotations[k] = { x: 0, y: 0, z: 0 };
-      if (preset === "natural") {
-        boneRotations.leftUpperArm = { x: 0, y: 0, z: 68 };
-        boneRotations.rightUpperArm = { x: 0, y: 0, z: -68 };
-        boneRotations.leftLowerArm = { x: 0, y: 10, z: 8 };
-        boneRotations.rightLowerArm = { x: 0, y: -10, z: -8 };
-        boneRotations.head = { x: 2, y: -4, z: 3 };
-      } else if (preset === "selfie") {
-        boneRotations.leftUpperArm = { x: 0, y: 0, z: 66 };
-        boneRotations.rightUpperArm = { x: -38, y: 18, z: -48 };
-        boneRotations.rightLowerArm = { x: -75, y: -12, z: -15 };
-        boneRotations.head = { x: 4, y: 8, z: -7 };
-      } else if (preset === "lookback") {
-        boneRotations.spine = { x: 0, y: 24, z: 0 };
-        boneRotations.chest = { x: 0, y: 18, z: 0 };
-        boneRotations.neck = { x: 0, y: 16, z: 0 };
-        boneRotations.head = { x: 2, y: 20, z: -4 };
-        boneRotations.leftUpperArm = { x: 0, y: 0, z: 68 };
-        boneRotations.rightUpperArm = { x: 0, y: 0, z: -68 };
-      }
-      applyBonesToVrm();
-      syncBoneSliders();
-    }
-
-    function applyExpressionToVrm() {
-      if (!currentVrm || !currentVrm.expressionManager) return;
-      const em = currentVrm.expressionManager;
-      ["happy", "relaxed", "surprised", "sad", "blinkLeft"].forEach((k) => {
-        try { em.setValue(k, 0); } catch {}
-      });
-      if (state.expression === "happy") try { em.setValue("happy", 0.9); } catch {}
-      else if (state.expression === "relaxed") try { em.setValue("relaxed", 0.9); } catch {}
-      else if (state.expression === "surprised") try { em.setValue("surprised", 0.85); } catch {}
-      else if (state.expression === "sad") try { em.setValue("sad", 0.85); } catch {}
-      else if (state.expression === "wink") {
-        try { em.setValue("happy", 0.55); em.setValue("blinkLeft", 1.0); } catch {}
-      }
     }
 
     function updateCameraViewOverlay(rec) {
@@ -565,11 +447,8 @@
 
       overlay.classList.add("active");
       controls.enabled = false;
-      const maxH = window.innerHeight * 0.74;
-      const maxW = window.innerWidth * 0.64;
-      let fw, fh;
-      if (rec.aspect < 1) { fh = maxH; fw = fh * rec.aspect; }
-      else { fw = Math.min(maxW, maxH * rec.aspect); fh = fw / rec.aspect; }
+      const fh = window.innerHeight * 0.74;
+      const fw = fh * rec.aspect;
       frame.style.width = `${Math.round(fw)}px`;
       frame.style.height = `${Math.round(fh)}px`;
       document.getElementById("crop-badge").textContent = `カメラ仕上がり確認 · ${rec.ratio} · ${rec.dist.toFixed(1)}m`;
@@ -579,15 +458,15 @@
       camera.lookAt(0, camY - (rec.focus[1] * 0.45), 0);
     }
 
-    function applyStateToScene() {
+    function applyStateToScene(customPoseLabel = null) {
       const rec = RECIPES[state.recipeId] || RECIPES[0];
       guideGroup.visible = state.guideVisible && rec.id !== 0 && !state.cameraViewMode;
 
       if (rec.id !== 0) {
         const camH = state.avatarHeight * rec.hRatio;
         const base = rec.dist <= 0.9 ? 0.56 : rec.dist <= 1.6 ? 0.92 : 1.55;
-        const w = rec.aspect < 1 ? base * rec.aspect : base;
-        const h = rec.aspect < 1 ? base : base / rec.aspect;
+        const w = base * rec.aspect;
+        const h = base;
         buildFrameLines(w, h, rec.focus);
         frameGroup.position.set(0, camH, rec.dist);
 
@@ -606,37 +485,16 @@
       }
 
       lockRing.visible = state.moveLock;
-
-      if (state.sleepPose === "stand") {
-        vrmRoot.position.set(0, 0, 0);
-        vrmRoot.rotation.set(0, 0, 0);
-      } else if (state.sleepPose === "supine") {
-        vrmRoot.position.set(0, 0.15, 0.55);
-        vrmRoot.rotation.set(-Math.PI / 2, 0, 0);
-      } else if (state.sleepPose === "sideLeft") {
-        vrmRoot.position.set(0, 0.16, 0.55);
-        vrmRoot.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
-      } else if (state.sleepPose === "sideRight") {
-        vrmRoot.position.set(0, 0.16, 0.55);
-        vrmRoot.rotation.set(-Math.PI / 2, 0, -Math.PI / 2);
-      } else if (state.sleepPose === "prone") {
-        vrmRoot.position.set(0, 0.16, -0.55);
-        vrmRoot.rotation.set(Math.PI / 2, Math.PI, 0);
-      }
-
-      applyExpressionToVrm();
       updateCameraViewOverlay(rec);
 
       const d = state.dimmer / 100;
       const warm = d < 0.5 ? `rgba(38, 18, 6, ${(d * 1.15).toFixed(2)})` : `rgba(6, 7, 12, ${d.toFixed(2)})`;
       document.getElementById("sleep-dimmer").style.background = warm;
 
-      // HUD 更新
+      const poseLabel = customPoseLabel || VRMA_POSES[state.poseId]?.label || "カスタム";
       document.getElementById("st-recipe").textContent = rec.id === 0 ? "構図: OFF" : `構図: ${rec.short} (${rec.dist}m)`;
-      document.getElementById("st-expr").textContent = `表情: ${EXPR_LABELS[state.expression]}`;
-      document.getElementById("st-expr").className = "tag" + (state.expression !== "neutral" ? " active" : "");
-      document.getElementById("st-sleep").textContent = `姿勢: ${POSE_LABELS[state.sleepPose]}`;
-      document.getElementById("st-sleep").className = "tag" + (state.sleepPose !== "stand" ? " active" : "");
+      document.getElementById("st-pose").textContent = `ポーズ: ${poseLabel}`;
+      document.getElementById("st-pose").className = "tag" + (state.poseId !== "stand" ? " active" : "");
       document.getElementById("st-dim").textContent = `明るさ: ${state.dimmer}%`;
       document.getElementById("st-dim").className = "tag" + (state.dimmer > 0 ? " active" : "");
 
@@ -645,10 +503,6 @@
       document.getElementById("note-title").textContent = rec.title;
       document.getElementById("note-body").textContent = rec.note;
       renderFramingDiagram(rec);
-
-      document.querySelectorAll("#expr-buttons button").forEach((b) => {
-        b.classList.toggle("active", b.dataset.expr === state.expression);
-      });
     }
 
     function toggleCameraView() {
@@ -665,71 +519,7 @@
       applyStateToScene();
     }
 
-    let cdTimer = null;
-    function triggerCountdown() {
-      const el = document.getElementById("countdown-overlay");
-      const seq = ["3", "2", "1", "撮影!"];
-      let idx = 0;
-      clearInterval(cdTimer);
-      const step = () => {
-        el.textContent = seq[idx];
-        el.classList.add("show");
-        if (idx === seq.length - 1) {
-          setTimeout(() => el.classList.remove("show"), 900);
-          clearInterval(cdTimer);
-        }
-        idx++;
-      };
-      step();
-      cdTimer = setInterval(step, 850);
-    }
-
-    // === パネルイベント ===
-    const bonePanel = document.getElementById("bone-panel");
-    const boneSelect = document.getElementById("bone-select");
-    const rotX = document.getElementById("rot-x");
-    const rotY = document.getElementById("rot-y");
-    const rotZ = document.getElementById("rot-z");
-
-    function syncBoneSliders() {
-      const r = boneRotations[boneSelect.value] || { x: 0, y: 0, z: 0 };
-      rotX.value = r.x; rotY.value = r.y; rotZ.value = r.z;
-      document.getElementById("val-x").textContent = `${r.x}°`;
-      document.getElementById("val-y").textContent = `${r.y}°`;
-      document.getElementById("val-z").textContent = `${r.z}°`;
-    }
-
-    function onBoneSlider() {
-      const x = Number(rotX.value), y = Number(rotY.value), z = Number(rotZ.value);
-      document.getElementById("val-x").textContent = `${x}°`;
-      document.getElementById("val-y").textContent = `${y}°`;
-      document.getElementById("val-z").textContent = `${z}°`;
-      setBoneDeg(boneSelect.value, x, y, z);
-    }
-
-    boneSelect.addEventListener("change", syncBoneSliders);
-    rotX.addEventListener("input", onBoneSlider);
-    rotY.addEventListener("input", onBoneSlider);
-    rotZ.addEventListener("input", onBoneSlider);
-    document.getElementById("bone-reset-btn").addEventListener("click", () => { state.expression = "neutral"; applyPresetPose("natural"); applyStateToScene(); });
-    document.getElementById("preset-natural").addEventListener("click", () => applyPresetPose("natural"));
-    document.getElementById("preset-selfie").addEventListener("click", () => applyPresetPose("selfie"));
-    document.getElementById("preset-lookback").addEventListener("click", () => applyPresetPose("lookback"));
-    document.getElementById("preset-tpose").addEventListener("click", () => applyPresetPose("tpose"));
-
-    document.querySelectorAll("#expr-buttons button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.expression = btn.dataset.expr;
-        applyStateToScene();
-      });
-    });
-
-    function toggleBonePanel() {
-      bonePanel.classList.toggle("open");
-      document.getElementById("btn-bone-panel").classList.toggle("active", bonePanel.classList.contains("open"));
-    }
-
-    // === ラジアルメニュー (Rキー) ===
+    // === ラジアルメニュー (Tier 1 のみ・5項目) ===
     const backdrop = document.getElementById("radial-backdrop");
     const radialSvg = document.getElementById("radial-svg");
     const centerTitle = document.getElementById("center-title");
@@ -743,37 +533,30 @@
         title: "メニュー",
         back: null,
         items: [
-          { label: "構図レシピ", sub: "12種ガイド", next: "recipes" },
+          { label: "構図ガイド", sub: () => RECIPES[state.recipeId].short, next: "recipes" },
           { label: "カメラ視点", sub: () => state.cameraViewMode ? "確認中" : "仕上がり確認", isOn: () => state.cameraViewMode, action: () => { closeRadial(); toggleCameraView(); } },
-          { label: "表情", sub: () => EXPR_LABELS[state.expression], next: "expressions" },
-          { label: "ポーズ調整", sub: "ボーン操作", isOn: () => bonePanel.classList.contains("open"), action: () => { closeRadial(); toggleBonePanel(); } },
-          { label: "VR睡眠", sub: () => POSE_LABELS[state.sleepPose], next: "sleep" },
-          { label: "3-2-1 撮影", sub: "カウントダウン", action: () => { closeRadial(); triggerCountdown(); } },
-          { label: "リセット", sub: "最初に戻す", action: () => { state.recipeId = 1; state.sleepPose = "stand"; state.dimmer = 0; dimSlider.value = 0; document.getElementById("dim-val").textContent = "0%"; state.moveLock = false; state.expression = "neutral"; applyPresetPose("natural"); } }
+          { label: "ポーズ", sub: "VRMA", next: "poses" },
+          { label: "VR睡眠", sub: "姿勢・明るさ", next: "sleep" },
+          { label: "リセット", sub: "最初に戻す", action: () => { state.recipeId = 1; state.dimmer = 0; dimSlider.value = 0; document.getElementById("dim-val").textContent = "0%"; state.moveLock = false; playVrmaPose("stand"); } }
         ]
       },
       recipes: {
-        title: "構図レシピ",
+        title: "構図ガイド",
         back: "root",
         items: [
           { label: "おはツイ縦", sub: "1.5m · 9:16", isOn: () => state.recipeId === 1, action: () => { state.recipeId = 1; state.guideVisible = true; } },
           { label: "顔アップ", sub: "0.8m · 自撮り", isOn: () => state.recipeId === 2, action: () => { state.recipeId = 2; state.guideVisible = true; } },
           { label: "全身", sub: "3.0m · 9:16", isOn: () => state.recipeId === 3, action: () => { state.recipeId = 3; state.guideVisible = true; } },
-          { label: "2ショット", sub: "3.0m · 16:9", isOn: () => state.recipeId === 6, action: () => { state.recipeId = 6; state.guideVisible = true; } },
           { label: "ガイドOFF", sub: "非表示", isOn: () => state.recipeId === 0, action: () => { state.recipeId = 0; } },
           { label: "戻る", sub: "メニューへ", next: "root" }
         ]
       },
-      expressions: {
-        title: "表情",
+      poses: {
+        title: "ポーズ (VRMA)",
         back: "root",
         items: [
-          { label: "通常", sub: "解除", isOn: () => state.expression === "neutral", action: () => { state.expression = "neutral"; } },
-          { label: "笑顔", sub: "にっこり", isOn: () => state.expression === "happy", action: () => { state.expression = "happy"; } },
-          { label: "ウインク", sub: "片目閉じ", isOn: () => state.expression === "wink", action: () => { state.expression = "wink"; } },
-          { label: "眠そう", sub: "リラックス", isOn: () => state.expression === "relaxed", action: () => { state.expression = "relaxed"; } },
-          { label: "驚き", sub: "びっくり", isOn: () => state.expression === "surprised", action: () => { state.expression = "surprised"; } },
-          { label: "困り顔", sub: "しょんぼり", isOn: () => state.expression === "sad", action: () => { state.expression = "sad"; } },
+          { label: "立ち", sub: "stand.vrma", isOn: () => state.poseId === "stand", action: () => { playVrmaPose("stand"); } },
+          { label: "自撮り", sub: "selfie.vrma", isOn: () => state.poseId === "selfie", action: () => { playVrmaPose("selfie"); } },
           { label: "戻る", sub: "メニューへ", next: "root" }
         ]
       },
@@ -781,13 +564,13 @@
         title: "VR睡眠",
         back: "root",
         items: [
-          { label: "仰向け", sub: "上向き", isOn: () => state.sleepPose === "supine", action: () => { state.sleepPose = "supine"; state.moveLock = true; } },
-          { label: "横向き(左)", sub: "左が下", isOn: () => state.sleepPose === "sideLeft", action: () => { state.sleepPose = "sideLeft"; state.moveLock = true; } },
-          { label: "横向き(右)", sub: "右が下", isOn: () => state.sleepPose === "sideRight", action: () => { state.sleepPose = "sideRight"; state.moveLock = true; } },
-          { label: "うつ伏せ", sub: "下向き", isOn: () => state.sleepPose === "prone", action: () => { state.sleepPose = "prone"; state.moveLock = true; } },
+          { label: "仰向け", sub: "上向き", isOn: () => state.poseId === "sleep_supine", action: () => { playVrmaPose("sleep_supine"); } },
+          { label: "横向き(左)", sub: "左が下", isOn: () => state.poseId === "sleep_side_left", action: () => { playVrmaPose("sleep_side_left"); } },
+          { label: "横向き(右)", sub: "右が下", isOn: () => state.poseId === "sleep_side_right", action: () => { playVrmaPose("sleep_side_right"); } },
+          { label: "うつ伏せ", sub: "下向き", isOn: () => state.poseId === "sleep_prone", action: () => { playVrmaPose("sleep_prone"); } },
           { label: "明るさ調整", sub: () => `${state.dimmer}%`, isOn: () => state.dimmer > 0, action: () => { dimmerBar.classList.toggle("show"); } },
           { label: "移動固定", sub: () => state.moveLock ? "固定中" : "オフ", isOn: () => state.moveLock, action: () => { state.moveLock = !state.moveLock; } },
-          { label: "立ち姿勢", sub: "起きる", isOn: () => state.sleepPose === "stand", action: () => { state.sleepPose = "stand"; state.moveLock = false; } },
+          { label: "立ち姿勢", sub: "起きる", isOn: () => state.poseId === "stand", action: () => { playVrmaPose("stand"); } },
           { label: "戻る", sub: "メニューへ", next: "root" }
         ]
       }
@@ -850,7 +633,6 @@
 
     document.getElementById("btn-toggle-radial").addEventListener("click", toggleRadial);
     document.getElementById("btn-camera-view").addEventListener("click", toggleCameraView);
-    document.getElementById("btn-bone-panel").addEventListener("click", toggleBonePanel);
     document.getElementById("radial-center").addEventListener("click", () => {
       const back = MENUS[currentMenu].back;
       if (back) { currentMenu = back; renderRadial(); } else closeRadial();
@@ -858,10 +640,9 @@
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeRadial(); });
 
     window.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.target.tagName === "INPUT") return;
       if (e.key === "r" || e.key === "R") toggleRadial();
       else if (e.key === "v" || e.key === "V") toggleCameraView();
-      else if (e.key === "p" || e.key === "P") toggleBonePanel();
       else if (e.key === "Escape") closeRadial();
     });
 
@@ -886,6 +667,7 @@
     function animate() {
       requestAnimationFrame(animate);
       const delta = Math.min(clock.getDelta(), 0.05);
+      if (mixer) mixer.update(delta);
       if (currentVrm) currentVrm.update(delta);
       if (!state.cameraViewMode) controls.update();
       renderer.render(scene, camera);
