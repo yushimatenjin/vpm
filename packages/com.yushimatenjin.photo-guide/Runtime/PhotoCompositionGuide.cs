@@ -19,6 +19,10 @@ namespace Yushimatenjin.PhotoGuide
 #endif
     {
         [Header("構図レシピ一覧")]
+        [Tooltip("カメラ高さ計算に使うアバター身長 (m)")]
+        [Range(0.5f, 3.0f)]
+        public float avatarHeight = PhotoGuideConstants.DefaultAvatarHeight;
+
         public List<CompositionRecipe> recipes = new List<CompositionRecipe>();
 
         [Header("ガイド表示パーツ")]
@@ -99,9 +103,7 @@ namespace Yushimatenjin.PhotoGuide
             var recipe = recipes[idx];
             if (recipe == null) return;
 
-            var avatarController = GetComponentInParent<PhotoAvatarController>();
-            if (avatarController == null) avatarController = GetComponent<PhotoAvatarController>();
-            float avatarHeight = avatarController != null ? avatarController.avatarHeight : PhotoGuideConstants.DefaultAvatarHeight;
+            float h = avatarHeight;
 
             Transform root = transform.root;
             Vector3 origin = root.position;
@@ -121,7 +123,7 @@ namespace Yushimatenjin.PhotoGuide
             }
 
             float targetDist = recipe.GetTargetDistance();
-            float camHeight = recipe.GetCameraHeightMeters(avatarHeight);
+            float camHeight = recipe.GetCameraHeightMeters(h);
             Vector3 guideCenter = origin + forward * targetDist + up * camHeight;
 
             // 2. 三分割グリッド板プレビュー

@@ -1,6 +1,6 @@
 # yushimatenjin VPM Repository
 
-VRChat Creator Companion (VCC) 用の公式 VPM パッケージリポジトリです。
+VRChat Creator Companion (VCC) 用の公式 VPM パッケージリポジトリです。必要なパッケージだけ個別にインストールできます。
 
 ## VCC への追加
 
@@ -9,8 +9,9 @@ VRChat Creator Companion (VCC) 用の公式 VPM パッケージリポジトリ�
 
 ## 収録パッケージ
 
-- **VRC Photo Guide & Sleep Support** (`com.yushimatenjin.photo-guide`) — [紹介ページ](https://yushimatenjin.github.io/vpm/photo-guide/)
-  - 構図ガイド・アバター撮影ギミック・VR睡眠サポート（Modular Avatar / NDMF 非破壊対応）
+- **VRC Photo Guide** (`com.yushimatenjin.photo-guide`) — 写真撮影向けの構図ガイド（12種レシピ・三分割グリッド・距離リング・高さマーカー・カウントダウン）
+- **VRC Avatar Photo Gimmick** (`com.yushimatenjin.avatar-photo-gimmick`) — 表情ロック・平行視線・手の形プリセット・PhysBone固定
+- **VRC Sleep Support** (`com.yushimatenjin.vr-sleep`) — VR睡眠向けの移動固定・睡眠アニメーション登録・ローカル明るさ調整
 
 ## License
 

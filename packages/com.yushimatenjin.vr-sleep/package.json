@@ -1,0 +1,32 @@
+{
+  "name": "com.yushimatenjin.vr-sleep",
+  "displayName": "VRC Sleep Support",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "VRChat向けVR睡眠サポート。移動固定ロック（Actionレイヤー）・好きな睡眠アニメーションの簡単登録（最大4スロット）・自分だけの視界明るさ調整（ローカル調光ディマー / Synced 0 bit）を Modular Avatar / NDMF で非破壊組み込み。",
+  "author": {
+    "name": "yushimatenjin",
+    "url": "https://github.com/yushimatenjin"
+  },
+  "license": "MIT",
+  "licensesUrl": "https://github.com/yushimatenjin/vpm/blob/main/packages/com.yushimatenjin.vr-sleep/LICENSE",
+  "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
+  "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
+  "url": "https://yushimatenjin.github.io/vpm/index.json",
+  "zipSHA256": "",
+  "vpmDependencies": {
+    "com.vrchat.avatars": ">=3.7.0",
+    "nadena.dev.modular-avatar": ">=1.10.0",
+    "nadena.dev.ndmf": ">=1.6.0"
+  },
+  "keywords": [
+    "vrchat",
+    "avatar",
+    "vr-sleep",
+    "sleep",
+    "dimmer",
+    "locomotion-lock",
+    "modular-avatar",
+    "ndmf"
+  ]
+}

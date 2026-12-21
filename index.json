@@ -4,14 +4,49 @@
   "url": "https://yushimatenjin.github.io/vpm/index.json",
   "id": "com.yushimatenjin.vpm",
   "packages": {
+    "com.yushimatenjin.avatar-photo-gimmick": {
+      "versions": {
+        "0.1.0": {
+          "name": "com.yushimatenjin.avatar-photo-gimmick",
+          "displayName": "VRC Avatar Photo Gimmick",
+          "version": "0.1.0",
+          "unity": "2022.3",
+          "description": "VRChat向けアバター撮影操作ギミック。表情ロック（自動マッピング対応）・平行視線（寄り目防止）・手の形プリセット6種・PhysBone時間停止を Modular Avatar / NDMF で非破壊組み込み。",
+          "author": {
+            "name": "yushimatenjin",
+            "url": "https://github.com/yushimatenjin"
+          },
+          "license": "MIT",
+          "licensesUrl": "https://github.com/yushimatenjin/vpm/blob/main/packages/com.yushimatenjin.avatar-photo-gimmick/LICENSE",
+          "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
+          "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
+          "url": "https://yushimatenjin.github.io/vpm/zips/com.yushimatenjin.avatar-photo-gimmick-0.1.0.zip",
+          "zipSHA256": "788a558c75ff4738d8bfd12d5ae0eae2a10e45aedcc4894ed7d04f54e05fdc87",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.7.0",
+            "nadena.dev.modular-avatar": ">=1.10.0",
+            "nadena.dev.ndmf": ">=1.6.0"
+          },
+          "keywords": [
+            "vrchat",
+            "avatar",
+            "expression",
+            "pose",
+            "physbone",
+            "modular-avatar",
+            "ndmf"
+          ]
+        }
+      }
+    },
     "com.yushimatenjin.photo-guide": {
       "versions": {
         "0.1.0": {
           "name": "com.yushimatenjin.photo-guide",
-          "displayName": "VRC Photo Guide & Sleep Support",
+          "displayName": "VRC Photo Guide",
           "version": "0.1.0",
           "unity": "2022.3",
-          "description": "VRChat写真撮影＆VR睡眠サポートアイテム。構図レシピ一括セット（三分割グリッド・距離リング・高さマーカー・撮影指示）、アバター操作ギミック、VR睡眠（移動固定・睡眠ポーズ・ローカル明るさ調整）、統一Spriteアイコンデザインシステム搭載（Modular Avatar / NDMF非破壊対応）。",
+          "description": "VRChat向けフォト撮影サポート（構図ガイド）。12種の構図レシピ・三分割光学ビューファインダー・距離リング(0.8m/1.5m/3.0m)・カメラ高さマーカー・指示プレート・3-2-1カウントダウン＆ツーショット同期（IsLocal限定表示・MA/NDMF非破壊）。",
           "author": {
             "name": "yushimatenjin",
             "url": "https://github.com/yushimatenjin"
@@ -21,7 +56,7 @@
           "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
           "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
           "url": "https://yushimatenjin.github.io/vpm/zips/com.yushimatenjin.photo-guide-0.1.0.zip",
-          "zipSHA256": "0ff73df7fbf96cb3f16eec7846167b5ad71eab7f94b874c775b0878c3d6ae350",
+          "zipSHA256": "edd1154fd179cc76a03d9911cddbd0762cf48f540e7ad30843d841fd9eaaf67b",
           "vpmDependencies": {
             "com.vrchat.avatars": ">=3.7.0",
             "nadena.dev.modular-avatar": ">=1.10.0",
@@ -33,7 +68,42 @@
             "photo",
             "camera",
             "composition",
+            "modular-avatar",
+            "ndmf"
+          ]
+        }
+      }
+    },
+    "com.yushimatenjin.vr-sleep": {
+      "versions": {
+        "0.1.0": {
+          "name": "com.yushimatenjin.vr-sleep",
+          "displayName": "VRC Sleep Support",
+          "version": "0.1.0",
+          "unity": "2022.3",
+          "description": "VRChat向けVR睡眠サポート。移動固定ロック（Actionレイヤー）・好きな睡眠アニメーションの簡単登録（最大4スロット）・自分だけの視界明るさ調整（ローカル調光ディマー / Synced 0 bit）を Modular Avatar / NDMF で非破壊組み込み。",
+          "author": {
+            "name": "yushimatenjin",
+            "url": "https://github.com/yushimatenjin"
+          },
+          "license": "MIT",
+          "licensesUrl": "https://github.com/yushimatenjin/vpm/blob/main/packages/com.yushimatenjin.vr-sleep/LICENSE",
+          "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
+          "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
+          "url": "https://yushimatenjin.github.io/vpm/zips/com.yushimatenjin.vr-sleep-0.1.0.zip",
+          "zipSHA256": "9b348228ee2d6ca9a579c20dfd26683fcd3237825d6e9f14e68e49c49787336a",
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.7.0",
+            "nadena.dev.modular-avatar": ">=1.10.0",
+            "nadena.dev.ndmf": ">=1.6.0"
+          },
+          "keywords": [
+            "vrchat",
+            "avatar",
             "vr-sleep",
+            "sleep",
+            "dimmer",
+            "locomotion-lock",
             "modular-avatar",
             "ndmf"
           ]

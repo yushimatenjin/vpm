@@ -77,8 +77,8 @@ function buildPortalHtml(source, listing) {
         </div>
         <p class="desc">${escapeHtml(latest.description || "")}</p>
         <div class="links">
-          <a class="btn-sm primary" href="${escapeHtml(docsLink)}">紹介ページ &amp; ラジアルシミュレーター</a>
-          <a class="btn-sm" href="./zips/${escapeHtml(pkgName)}-${escapeHtml(latestVer)}.zip">ZIP 直接ダウンロード</a>
+          <a class="btn-sm primary" href="${escapeHtml(docsLink)}">ドキュメント</a>
+          <a class="btn-sm" href="./zips/${escapeHtml(pkgName)}-${escapeHtml(latestVer)}.zip">ZIP ダウンロード</a>
           <a class="btn-sm" href="https://github.com/yushimatenjin/vpm">GitHub</a>
         </div>
       </div>`;

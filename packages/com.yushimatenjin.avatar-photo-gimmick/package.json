@@ -1,0 +1,31 @@
+{
+  "name": "com.yushimatenjin.avatar-photo-gimmick",
+  "displayName": "VRC Avatar Photo Gimmick",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "VRChat向けアバター撮影操作ギミック。表情ロック（自動マッピング対応）・平行視線（寄り目防止）・手の形プリセット6種・PhysBone時間停止を Modular Avatar / NDMF で非破壊組み込み。",
+  "author": {
+    "name": "yushimatenjin",
+    "url": "https://github.com/yushimatenjin"
+  },
+  "license": "MIT",
+  "licensesUrl": "https://github.com/yushimatenjin/vpm/blob/main/packages/com.yushimatenjin.avatar-photo-gimmick/LICENSE",
+  "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
+  "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
+  "url": "https://yushimatenjin.github.io/vpm/index.json",
+  "zipSHA256": "",
+  "vpmDependencies": {
+    "com.vrchat.avatars": ">=3.7.0",
+    "nadena.dev.modular-avatar": ">=1.10.0",
+    "nadena.dev.ndmf": ">=1.6.0"
+  },
+  "keywords": [
+    "vrchat",
+    "avatar",
+    "expression",
+    "pose",
+    "physbone",
+    "modular-avatar",
+    "ndmf"
+  ]
+}

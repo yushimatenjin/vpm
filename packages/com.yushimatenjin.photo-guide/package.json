@@ -1,9 +1,9 @@
 {
   "name": "com.yushimatenjin.photo-guide",
-  "displayName": "VRC Photo Guide & Sleep Support",
+  "displayName": "VRC Photo Guide",
   "version": "0.1.0",
   "unity": "2022.3",
-  "description": "VRChat写真撮影＆VR睡眠サポートアイテム。構図レシピ一括セット（三分割グリッド・距離リング・高さマーカー・撮影指示）、アバター操作ギミック、VR睡眠（移動固定・睡眠ポーズ・ローカル明るさ調整）、統一Spriteアイコンデザインシステム搭載（Modular Avatar / NDMF非破壊対応）。",
+  "description": "VRChat向けフォト撮影サポート（構図ガイド）。12種の構図レシピ・三分割光学ビューファインダー・距離リング(0.8m/1.5m/3.0m)・カメラ高さマーカー・指示プレート・3-2-1カウントダウン＆ツーショット同期（IsLocal限定表示・MA/NDMF非破壊）。",
   "author": {
     "name": "yushimatenjin",
     "url": "https://github.com/yushimatenjin"
@@ -25,7 +25,6 @@
     "photo",
     "camera",
     "composition",
-    "vr-sleep",
     "modular-avatar",
     "ndmf"
   ]
