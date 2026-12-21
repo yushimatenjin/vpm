@@ -1,0 +1,32 @@
+{
+  "title": "VRC Photo Guide & Sleep Support — Radial Menu Icons",
+  "icons": [
+    { "id": "root_photo_sleep", "label": "Photo & Sleep", "icon": "camera", "category": "photo", "controlType": "submenu", "badge": "撮影" },
+    { "id": "recipe_menu", "label": "構図レシピ", "icon": "grid-3x3", "category": "photo", "controlType": "submenu", "badge": "構図" },
+    { "id": "recipe_01_vertical", "label": "01 おはツイ縦", "icon": "smartphone", "category": "photo", "controlType": "toggle", "badge": "9:16" },
+    { "id": "recipe_02_closeup", "label": "02 顔アップ", "icon": "focus", "category": "photo", "controlType": "toggle", "badge": "0.8m" },
+    { "id": "recipe_03_fullbody", "label": "03 全身", "icon": "user", "category": "photo", "controlType": "toggle", "badge": "3.0m" },
+    { "id": "recipe_06_twoshot", "label": "06 2ショット", "icon": "users", "category": "photo", "controlType": "toggle", "badge": "2人" },
+
+    { "id": "countdown_321", "label": "3-2-1 撮影開始", "icon": "timer", "category": "action", "controlType": "button", "badge": "3-2-1" },
+
+    { "id": "guide_menu", "label": "ガイド表示設定", "icon": "sliders", "category": "guide", "controlType": "submenu", "badge": "ガイド" },
+    { "id": "guide_grid", "label": "三分割グリッド", "icon": "grid-3x3", "category": "guide", "controlType": "toggle", "badge": "三分割" },
+    { "id": "guide_ring", "label": "距離リング", "icon": "circle-dot", "category": "guide", "controlType": "toggle", "badge": "距離" },
+    { "id": "guide_height", "label": "高さマーカー", "icon": "ruler", "category": "guide", "controlType": "toggle", "badge": "高さ" },
+    { "id": "guide_plate", "label": "指示プレート", "icon": "message-square", "category": "guide", "controlType": "toggle", "badge": "指示" },
+
+    { "id": "avatar_menu", "label": "アバター操作", "icon": "sparkles", "category": "avatar", "controlType": "submenu", "badge": "操作" },
+    { "id": "expr_lock", "label": "表情ロック", "icon": "smile", "category": "avatar", "controlType": "toggle", "badge": "表情" },
+    { "id": "parallel_gaze", "label": "平行視線", "icon": "eye", "category": "avatar", "controlType": "toggle", "badge": "視線" },
+    { "id": "pb_freeze", "label": "揺れ物固定", "icon": "pause-circle", "category": "avatar", "controlType": "toggle", "badge": "PB停" },
+    { "id": "hand_pose", "label": "手の形", "icon": "hand", "category": "avatar", "controlType": "submenu", "badge": "手形" },
+
+    { "id": "sleep_menu", "label": "VR睡眠", "icon": "moon", "category": "sleep", "controlType": "submenu", "badge": "睡眠" },
+    { "id": "sleep_move_lock", "label": "移動固定ロック", "icon": "lock", "category": "sleep", "controlType": "toggle", "badge": "固定" },
+    { "id": "sleep_dimmer", "label": "明るさ調整", "icon": "sun-dim", "category": "sleep", "controlType": "radial", "badge": "調光" },
+    { "id": "sleep_pose", "label": "睡眠ポーズ", "icon": "bed", "category": "sleep", "controlType": "toggle", "badge": "寝姿勢" },
+
+    { "id": "reset_off", "label": "解除 (OFF)", "icon": "power", "category": "danger", "controlType": "toggle", "badge": "OFF" }
+  ]
+}

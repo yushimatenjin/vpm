@@ -1,0 +1,11 @@
+{
+  "name": "vrc-radial-icon-system-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VRChat Radial Menu icon generator powered by Lucide Icons and Noto Sans JP.",
+  "optionalDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "lucide-static": "^0.468.0"
+  }
+}
