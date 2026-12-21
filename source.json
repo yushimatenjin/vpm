@@ -1,0 +1,20 @@
+{
+  "name": "yushimatenjin VPM Repository",
+  "id": "com.yushimatenjin.vpm",
+  "url": "https://yushimatenjin.github.io/vpm/index.json",
+  "author": {
+    "email": "",
+    "name": "yushimatenjin",
+    "url": "https://github.com/yushimatenjin"
+  },
+  "description": "yushimatenjin の VRChat 向け VPM パッケージ公式リポジトリです（VRC Photo Guide & Sleep Support 等）。",
+  "infoLink": {
+    "url": "https://github.com/yushimatenjin/vpm",
+    "text": "GitHub Repository"
+  },
+  "bannerUrl": "",
+  "githubRepos": [
+    "yushimatenjin/vrc-photo-guide"
+  ],
+  "packages": []
+}
