@@ -1,19 +1,17 @@
-# yushimatenjin VPM Listing Repository (`com.yushimatenjin.vpm`)
+# yushimatenjin VPM Repository
 
-`https://github.com/yushimatenjin/vpm` をベースにした、VRChat Creator Companion (VCC) 用の **Public VPM カタログ（listing）リポジトリ** です。
+VRChat Creator Companion (VCC) 用の公式 VPM パッケージリポジトリです。
 
-> **Public リポジトリでよいか？**
-> はい、**Public リポジトリにするのが必須（公式推奨）** です。VCC は認証なしで `index.json` と GitHub Releases の zip を取得するため、listing リポジトリ（GitHub Pages）とパッケージ本体のリリースは Public で公開します。
+## VCC への追加
 
-## 公開 URL / Add to VCC リンク
+- **リポジトリページ**: https://yushimatenjin.github.io/vpm/
+- **VPM URL**: `https://yushimatenjin.github.io/vpm/index.json`
 
-- **GitHub Pages (デフォルト)**: `https://yushimatenjin.github.io/vpm/index.json`
-- **Add to VCC**: `vcc://vpm/addRepo?url=https%3A%2F%2Fyushimatenjin.github.io%2Fvpm%2Findex.json`
-- （任意）独自ドメイン `vpm.faqt.jp` を利用する場合は、`Website/CNAME` を有効化し `source.json` の `url` を `https://vpm.faqt.jp/index.json` に変更してください。
+## 収録パッケージ
 
-## 公開手順
+- **VRC Photo Guide & Sleep Support** (`com.yushimatenjin.photo-guide`) — [紹介ページ](https://yushimatenjin.github.io/vpm/photo-guide/)
+  - 構図ガイド・アバター撮影ギミック・VR睡眠サポート（Modular Avatar / NDMF 非破壊対応）
 
-1. `yushimatenjin/vrc-photo-guide`（パッケージ本体）と `yushimatenjin/vpm`（本カタログ）を **Public** リポジトリとして GitHub に push します。
-2. `vrc-photo-guide` で初回タグ（例: `v0.1.0`）を push すると、GitHub Actions が自動で zip と `package.json` を GitHub Releases に公開します（旧バージョンは削除しないでください）。
-3. `yushimatenjin/vpm` の **Settings > Pages > Source** を **GitHub Actions** に設定します。
-4. Actions タブから **Build and Deploy VPM Listing** を実行すると、`https://yushimatenjin.github.io/vpm/index.json` が公開されます。
+## License
+
+MIT License

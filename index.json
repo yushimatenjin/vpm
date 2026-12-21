@@ -21,7 +21,7 @@
           "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
           "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
           "url": "https://yushimatenjin.github.io/vpm/zips/com.yushimatenjin.photo-guide-0.1.0.zip",
-          "zipSHA256": "17cdbf833653c0678e11c32c2016d8fa0b9829e0836ca4bfa5f77a025b3eb243",
+          "zipSHA256": "0ff73df7fbf96cb3f16eec7846167b5ad71eab7f94b874c775b0878c3d6ae350",
           "vpmDependencies": {
             "com.vrchat.avatars": ">=3.7.0",
             "nadena.dev.modular-avatar": ">=1.10.0",
