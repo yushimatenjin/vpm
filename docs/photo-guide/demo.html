@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Interactive Demo (Three.js r188) — VRC Photo Guide / Avatar Gimmick / VR Sleep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --fg: #111111;
+      --muted: #666560;
+      --line: #D8D6CF;
+      --accent: #D9381E;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #14161A; font-family: 'Noto Sans JP', sans-serif; color: var(--bg); }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+    #canvas-wrap { position: fixed; inset: 0; }
+    #sleep-dimmer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 5;
+      background: rgba(20, 10, 4, 0); transition: background 0.12s linear;
+    }
+
+    /* Top technical bar */
+    .hud-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.14);
+      background: rgba(17, 17, 17, 0.78); backdrop-filter: blur(6px); font-size: 12px;
+    }
+    .hud-top a { color: #F7F6F2; text-decoration: none; }
+    .hud-top a:hover { color: var(--accent); }
+    .hud-status { display: flex; gap: 16px; align-items: center; color: #C8C6BE; flex-wrap: wrap; }
+    .tag { padding: 2px 8px; border: 1px solid rgba(255,255,255,0.22); font-size: 11px; }
+    .tag.active { border-color: var(--accent); color: #FF7B66; }
+
+    /* Instruction plate HUD (Recipe note) */
+    #recipe-note {
+      position: fixed; right: 20px; top: 64px; z-index: 20; width: 260px;
+      background: rgba(17, 17, 17, 0.86); border: 1px solid rgba(255,255,255,0.2);
+      padding: 14px 16px; font-size: 12px; line-height: 1.65;
+    }
+    #recipe-note .note-head {
+      font-size: 11px; color: #A8A69E; border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between;
+    }
+    #recipe-note .note-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #F7F6F2; }
+
+    /* Countdown overlay */
+    #countdown-overlay {
+      position: fixed; inset: 0; z-index: 25; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 96px; font-weight: 700; color: #F7F6F2; letter-spacing: 0.04em;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.65); opacity: 0; transition: opacity 0.15s;
+    }
+    #countdown-overlay.show { opacity: 1; }
+
+    /* Bottom controls bar */
+    .hud-bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 20px; border-top: 1px solid rgba(255,255,255,0.14);
+      background: rgba(17, 17, 17, 0.82); font-size: 12px; flex-wrap: wrap;
+    }
+    .keycap {
+      display: inline-block; padding: 2px 7px; border: 1px solid #F7F6F2;
+      font-weight: 600; margin-right: 6px; font-size: 11px;
+    }
+    .hud-btn {
+      background: #F7F6F2; color: #111111; border: 1px solid #F7F6F2;
+      padding: 7px 14px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit;
+    }
+    .hud-btn:hover { background: var(--accent); border-color: var(--accent); color: #F7F6F2; }
+
+    /* Radial Menu Overlay (R key) */
+    #radial-backdrop {
+      position: fixed; inset: 0; z-index: 40; display: none;
+      align-items: center; justify-content: center; background: rgba(10, 11, 14, 0.32);
+    }
+    #radial-backdrop.open { display: flex; }
+
+    .radial-wheel {
+      position: relative; width: 420px; height: 420px;
+    }
+    .radial-wheel svg { width: 100%; height: 100%; overflow: visible; }
+    .sector-path {
+      fill: rgba(17, 17, 17, 0.90); stroke: rgba(247, 246, 242, 0.28); stroke-width: 1.2;
+      cursor: pointer; transition: fill 0.1s;
+    }
+    .sector-path:hover { fill: rgba(217, 56, 30, 0.92); stroke: #F7F6F2; }
+    .sector-path.is-on { fill: rgba(247, 246, 242, 0.18); stroke: #F7F6F2; }
+    .sector-label {
+      fill: #F7F6F2; font-size: 12px; font-weight: 700; text-anchor: middle;
+      pointer-events: none;
+    }
+    .sector-sub {
+      fill: #A8A69E; font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+      text-anchor: middle; pointer-events: none;
+    }
+    .radial-center {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 118px; height: 118px; border-radius: 50%;
+      background: #111111; border: 1.5px solid #F7F6F2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer; padding: 8px;
+    }
+    .radial-center:hover { border-color: var(--accent); }
+    .radial-center .c-title { font-size: 12px; font-weight: 700; }
+    .radial-center .c-hint { font-size: 10px; color: #A8A69E; margin-top: 3px; }
+
+    /* Dimmer slider inside radial center when in VR Sleep */
+    #dimmer-bar {
+      position: fixed; left: 20px; bottom: 64px; z-index: 30;
+      background: rgba(17, 17, 17, 0.88); border: 1px solid rgba(255,255,255,0.22);
+      padding: 12px 16px; width: 240px; display: none;
+    }
+    #dimmer-bar.show { display: block; }
+    #dimmer-bar label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
+    #dimmer-bar input[type="range"] { width: 100%; accent-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="sleep-dimmer"></div>
+  <div id="countdown-overlay" class="mono">3</div>
+
+  <div class="hud-top mono">
+    <div><a href="./">← DOCS</a> &nbsp;/&nbsp; THREE.JS r188 INTERACTIVE DEMO</div>
+    <div class="hud-status">
+      <span class="tag" id="st-recipe">RECIPE: 01 (1.5m)</span>
+      <span class="tag" id="st-pb">PB: FREE</span>
+      <span class="tag" id="st-sleep">POSE: STAND</span>
+      <span class="tag" id="st-dim">DIMMER: 0%</span>
+    </div>
+  </div>
+
+  <aside id="recipe-note">
+    <div class="note-head mono"><span id="note-id">RECIPE 01</span><span id="note-dist">1.5m · 9:16</span></div>
+    <div class="note-title" id="note-title">おはツイ縦・バストアップ</div>
+    <div id="note-body">縦(9:16)で撮る。絞り20-25で背景ぼかし。顔を上の三分割交点に置く。</div>
+  </aside>
+
+  <div id="dimmer-bar">
+    <label class="mono"><span>LOCAL SLEEP DIMMER</span><span id="dim-val">0%</span></label>
+    <input type="range" id="dim-slider" min="0" max="95" value="0"/>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="mono">
+      <span class="keycap">R</span>ラジアルメニュー開閉 &nbsp;
+      <span class="keycap">ESC</span>閉じる &nbsp;
+      <span class="keycap">DRAG</span>視点回転 / ホイールでズーム
+    </div>
+    <button class="hud-btn mono" id="btn-toggle-radial">[R] RADIAL MENU</button>
+  </div>
+
+  <div id="radial-backdrop">
+    <div class="radial-wheel" id="radial-wheel">
+      <svg viewBox="0 0 420 420" id="radial-svg"></svg>
+      <div class="radial-center" id="radial-center">
+        <div class="c-title" id="center-title">MAIN</div>
+        <div class="c-hint mono" id="center-hint">ESC / CLICK</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    // === State ===
+    const RECIPES = {
+      0: { id: 0, title: "ガイド OFF", dist: 1.5, height: 1.25, aspect: 9/16, ratio: "OFF", focus: [0, 0], note: "構図ガイドを非表示にしています。" },
+      1: { id: 1, title: "おはツイ縦・バストアップ", dist: 1.5, height: 1.28, aspect: 9/16, ratio: "9:16", focus: [0, 0.166], note: "縦(9:16)で撮る。絞り20-25で背景ぼかし。顔を上の三分割交点に置く。" },
+      2: { id: 2, title: "顔アップ寄り", dist: 0.8, height: 1.30, aspect: 9/16, ratio: "9:16", focus: [0, 0], note: "距離0.8m・平行視線ON。頬の赤みが映える距離。少し斜めから撮ると立体感UP。" },
+      3: { id: 3, title: "全身・余白なし", dist: 3.0, height: 0.76, aspect: 9/16, ratio: "9:16", focus: [0, 0], note: "頭の上に余白を作らない。カメラは腰の高さで垂直に。足先まで枠いっぱいに収める。" },
+      6: { id: 6, title: "ツーショット", dist: 3.0, height: 1.05, aspect: 16/9, ratio: "16:9", focus: [0, 0], note: "2人の肩が触れる距離で。3-2-1カウントダウン同期。左右の三分割線に1人ずつ。" }
+    };
+
+    const state = {
+      recipeId: 1,
+      guideVisible: true,
+      pbFrozen: false,
+      parallelGaze: true,
+      handPeace: false,
+      moveLock: false,
+      sleepPose: "stand", // stand | supine | side
+      dimmer: 0
+    };
+
+    // === Three.js r188 Scene ===
+    const wrap = document.getElementById("canvas-wrap");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x16181d);
+    scene.fog = new THREE.Fog(0x16181d, 7, 18);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 50);
+    camera.position.set(1.85, 1.55, 2.85);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0.95, 0.2);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    // Lighting (clean studio)
+    scene.add(new THREE.HemisphereLight(0xf7f6f2, 0x262932, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xfff4e4, 1.45);
+    keyLight.position.set(2.5, 4.2, 2.8);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xd9381e, 0.45);
+    rimLight.position.set(-2.5, 2.4, -2.5);
+    scene.add(rimLight);
+
+    // Architectural studio floor grid
+    const floorGrid = new THREE.GridHelper(10, 20, 0x3b3e47, 0x24272f);
+    scene.add(floorGrid);
+
+    // === Stylized Avatar Figure (height ~1.45m) ===
+    const avatarGroup = new THREE.Group();
+    scene.add(avatarGroup);
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xe6e4dc, roughness: 0.65, metalness: 0.05 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x22242a, roughness: 0.5 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: 0xd9381e, roughness: 0.4 });
+
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.36, 8, 16), bodyMat);
+    torso.position.y = 0.86;
+    avatarGroup.add(torso);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 24), bodyMat);
+    head.position.y = 1.30;
+    avatarGroup.add(head);
+
+    // Eyes + Parallel Gaze rays
+    const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 12), darkMat);
+    const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 12), darkMat);
+    eyeL.position.set(-0.048, 1.31, 0.13);
+    eyeR.position.set(0.048, 1.31, 0.13);
+    avatarGroup.add(eyeL, eyeR);
+
+    const gazeMat = new THREE.LineBasicMaterial({ color: 0xd9381e, transparent: true, opacity: 0.7 });
+    const gazeLines = new THREE.Group();
+    [-0.048, 0.048].forEach((x) => {
+      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 1.31, 0.14), new THREE.Vector3(x, 1.31, 0.95)]);
+      gazeLines.add(new THREE.Line(g, gazeMat));
+    });
+    avatarGroup.add(gazeLines);
+
+    // Legs
+    const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.50, 8, 12), darkMat);
+    const legR = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.50, 8, 12), darkMat);
+    legL.position.set(-0.08, 0.31, 0);
+    legR.position.set(0.08, 0.31, 0);
+    avatarGroup.add(legL, legR);
+
+    // Arms (Right arm raises when handPose is active)
+    const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.38, 8, 12), bodyMat);
+    armL.position.set(-0.22, 0.86, 0);
+    armL.rotation.z = 0.16;
+    const armRPivot = new THREE.Group();
+    armRPivot.position.set(0.18, 1.05, 0);
+    const armR = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.38, 8, 12), bodyMat);
+    armR.position.set(0.04, -0.19, 0);
+    armRPivot.add(armR);
+    avatarGroup.add(armL, armRPivot);
+
+    // PhysBone Ribbon (sways unless PB Freeze is ON)
+    const ribbonPivot = new THREE.Group();
+    ribbonPivot.position.set(0, 1.24, -0.14);
+    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.42, 0.025), accentMat);
+    ribbon.position.y = -0.21;
+    ribbonPivot.add(ribbon);
+    avatarGroup.add(ribbonPivot);
+
+    // Move lock ring under avatar
+    const lockRingGeo = new THREE.RingGeometry(0.32, 0.36, 36);
+    lockRingGeo.rotateX(-Math.PI / 2);
+    const lockRing = new THREE.Mesh(lockRingGeo, new THREE.MeshBasicMaterial({ color: 0xd9381e, side: THREE.DoubleSide }));
+    lockRing.position.y = 0.01;
+    lockRing.visible = false;
+    scene.add(lockRing);
+
+    // === Composition Guide 3D Objects ===
+    const guideGroup = new THREE.Group();
+    scene.add(guideGroup);
+
+    // Distance rings (0.8m / 1.5m / 3.0m)
+    const ringTiers = [0.8, 1.5, 3.0];
+    const ringMeshes = ringTiers.map((r) => {
+      const geo = new THREE.RingGeometry(r - 0.012, r + 0.012, 72);
+      geo.rotateX(-Math.PI / 2);
+      const mat = new THREE.MeshBasicMaterial({ color: 0xf7f6f2, transparent: true, opacity: 0.25, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = 0.015;
+      guideGroup.add(mesh);
+      return { r, mesh };
+    });
+
+    // Rule of Thirds viewfinder frame (line segments)
+    const frameGroup = new THREE.Group();
+    guideGroup.add(frameGroup);
+
+    const frameLineMat = new THREE.LineBasicMaterial({ color: 0xf7f6f2, transparent: true, opacity: 0.85 });
+    const accentLineMat = new THREE.LineBasicMaterial({ color: 0xd9381e });
+
+    function buildFrameLines(w, h, focusNorm) {
+      while (frameGroup.children.length) frameGroup.remove(frameGroup.children[0]);
+      const hw = w / 2, hh = h / 2;
+      const pts = [
+        // Outer border
+        new THREE.Vector3(-hw, -hh, 0), new THREE.Vector3(hw, -hh, 0),
+        new THREE.Vector3(hw, -hh, 0), new THREE.Vector3(hw, hh, 0),
+        new THREE.Vector3(hw, hh, 0), new THREE.Vector3(-hw, hh, 0),
+        new THREE.Vector3(-hw, hh, 0), new THREE.Vector3(-hw, -hh, 0),
+        // Thirds
+        new THREE.Vector3(-hw / 3, -hh, 0), new THREE.Vector3(-hw / 3, hh, 0),
+        new THREE.Vector3(hw / 3, -hh, 0), new THREE.Vector3(hw / 3, hh, 0),
+        new THREE.Vector3(-hw, -hh / 3, 0), new THREE.Vector3(hw, -hh / 3, 0),
+        new THREE.Vector3(-hw, hh / 3, 0), new THREE.Vector3(hw, hh / 3, 0)
+      ];
+      frameGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), frameLineMat));
+
+      // Focus reticle ring
+      const retGeo = new THREE.RingGeometry(0.045, 0.055, 32);
+      const ret = new THREE.Mesh(retGeo, new THREE.MeshBasicMaterial({ color: 0xd9381e, side: THREE.DoubleSide }));
+      ret.position.set(focusNorm[0] * w, focusNorm[1] * h, 0.002);
+      frameGroup.add(ret);
+    }
+
+    // Height marker pole (offset to left of frame)
+    const heightPole = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1, 0)]),
+      accentLineMat
+    );
+    guideGroup.add(heightPole);
+
+    function applyStateToScene() {
+      const rec = RECIPES[state.recipeId] || RECIPES[0];
+      guideGroup.visible = state.guideVisible && rec.id !== 0;
+
+      if (rec.id !== 0) {
+        const base = rec.dist <= 0.9 ? 0.56 : rec.dist <= 1.6 ? 0.92 : 1.55;
+        const w = rec.aspect < 1 ? base * rec.aspect : base;
+        const h = rec.aspect < 1 ? base : base / rec.aspect;
+        buildFrameLines(w, h, rec.focus);
+        frameGroup.position.set(0, rec.height, rec.dist);
+
+        const poleX = -(w / 2 + 0.10);
+        heightPole.geometry.setFromPoints([
+          new THREE.Vector3(poleX, 0, rec.dist),
+          new THREE.Vector3(poleX, rec.height, rec.dist),
+          new THREE.Vector3(poleX + 0.09, rec.height, rec.dist)
+        ]);
+
+        ringMeshes.forEach(({ r, mesh }) => {
+          const active = Math.abs(r - rec.dist) < 0.1;
+          mesh.material.color.setHex(active ? 0xd9381e : 0xf7f6f2);
+          mesh.material.opacity = active ? 0.95 : 0.22;
+        });
+      }
+
+      gazeLines.visible = state.parallelGaze && state.sleepPose === "stand";
+      lockRing.visible = state.moveLock;
+
+      // Sleep pose transform
+      if (state.sleepPose === "stand") {
+        avatarGroup.position.set(0, 0, 0);
+        avatarGroup.rotation.set(0, 0, 0);
+      } else if (state.sleepPose === "supine") {
+        avatarGroup.position.set(0, 0.16, 0.55);
+        avatarGroup.rotation.set(-Math.PI / 2, 0, 0);
+      } else if (state.sleepPose === "side") {
+        avatarGroup.position.set(0, 0.16, 0.55);
+        avatarGroup.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+      }
+
+      // Sleep dimmer overlay
+      const d = state.dimmer / 100;
+      const warm = d < 0.5 ? `rgba(38, 18, 6, ${(d * 1.15).toFixed(2)})` : `rgba(6, 7, 12, ${d.toFixed(2)})`;
+      document.getElementById("sleep-dimmer").style.background = warm;
+
+      // HUD labels
+      document.getElementById("st-recipe").textContent = rec.id === 0 ? "RECIPE: OFF" : `RECIPE: 0${rec.id} (${rec.dist}m)`;
+      document.getElementById("st-pb").textContent = state.pbFrozen ? "PB: FROZEN" : "PB: FREE";
+      document.getElementById("st-pb").className = "tag" + (state.pbFrozen ? " active" : "");
+      document.getElementById("st-sleep").textContent = `POSE: ${state.sleepPose.toUpperCase()}`;
+      document.getElementById("st-sleep").className = "tag" + (state.sleepPose !== "stand" ? " active" : "");
+      document.getElementById("st-dim").textContent = `DIMMER: ${state.dimmer}%`;
+      document.getElementById("st-dim").className = "tag" + (state.dimmer > 0 ? " active" : "");
+
+      document.getElementById("note-id").textContent = rec.id === 0 ? "OFF" : `RECIPE 0${rec.id}`;
+      document.getElementById("note-dist").textContent = rec.id === 0 ? "--" : `${rec.dist.toFixed(1)}m · ${rec.ratio}`;
+      document.getElementById("note-title").textContent = rec.title;
+      document.getElementById("note-body").textContent = rec.note;
+    }
+
+    // Countdown trigger
+    let cdTimer = null;
+    function triggerCountdown() {
+      const el = document.getElementById("countdown-overlay");
+      const seq = ["3", "2", "1", "SNAP"];
+      let idx = 0;
+      clearInterval(cdTimer);
+      const step = () => {
+        el.textContent = seq[idx];
+        el.classList.add("show");
+        if (seq[idx] === "SNAP") {
+          state.pbFrozen = true;
+          applyStateToScene();
+          setTimeout(() => el.classList.remove("show"), 900);
+          clearInterval(cdTimer);
+        }
+        idx++;
+      };
+      step();
+      cdTimer = setInterval(step, 850);
+    }
+
+    // === 8-Way Radial Menu Engine (R Key) ===
+    const backdrop = document.getElementById("radial-backdrop");
+    const radialSvg = document.getElementById("radial-svg");
+    const centerTitle = document.getElementById("center-title");
+    const centerHint = document.getElementById("center-hint");
+    const dimmerBar = document.getElementById("dimmer-bar");
+    const dimSlider = document.getElementById("dim-slider");
+
+    let currentMenu = "root";
+    const MENUS = {
+      root: {
+        title: "MAIN",
+        back: null,
+        items: [
+          { label: "構図レシピ", sub: "PHOTO GUIDE", next: "recipes" },
+          { label: "3-2-1 撮影", sub: "COUNTDOWN", action: () => { closeRadial(); triggerCountdown(); } },
+          { label: "ガイド表示", sub: () => state.guideVisible ? "ON" : "OFF", isOn: () => state.guideVisible, action: () => { state.guideVisible = !state.guideVisible; } },
+          { label: "アバター操作", sub: "GIMMICK", next: "gimmick" },
+          { label: "VR睡眠", sub: "VR SLEEP", next: "sleep" },
+          { label: "PB 固定", sub: () => state.pbFrozen ? "FROZEN" : "FREE", isOn: () => state.pbFrozen, action: () => { state.pbFrozen = !state.pbFrozen; } },
+          { label: "平行視線", sub: () => state.parallelGaze ? "ON" : "OFF", isOn: () => state.parallelGaze, action: () => { state.parallelGaze = !state.parallelGaze; } },
+          { label: "リセット", sub: "DEFAULT", action: () => { state.recipeId = 1; state.sleepPose = "stand"; state.dimmer = 0; dimSlider.value = 0; document.getElementById("dim-val").textContent = "0%"; state.pbFrozen = false; state.moveLock = false; } }
+        ]
+      },
+      recipes: {
+        title: "RECIPES",
+        back: "root",
+        items: [
+          { label: "01 おはツイ縦", sub: "1.5m 9:16", isOn: () => state.recipeId === 1, action: () => { state.recipeId = 1; state.guideVisible = true; } },
+          { label: "02 顔アップ", sub: "0.8m 9:16", isOn: () => state.recipeId === 2, action: () => { state.recipeId = 2; state.guideVisible = true; } },
+          { label: "03 全身", sub: "3.0m 9:16", isOn: () => state.recipeId === 3, action: () => { state.recipeId = 3; state.guideVisible = true; } },
+          { label: "06 2ショット", sub: "3.0m 16:9", isOn: () => state.recipeId === 6, action: () => { state.recipeId = 6; state.guideVisible = true; } },
+          { label: "ガイド OFF", sub: "NONE", isOn: () => state.recipeId === 0, action: () => { state.recipeId = 0; } },
+          { label: "戻る", sub: "BACK", next: "root" }
+        ]
+      },
+      gimmick: {
+        title: "GIMMICK",
+        back: "root",
+        items: [
+          { label: "平行視線", sub: () => state.parallelGaze ? "LOCKED" : "OFF", isOn: () => state.parallelGaze, action: () => { state.parallelGaze = !state.parallelGaze; } },
+          { label: "揺れ物停止", sub: () => state.pbFrozen ? "FROZEN" : "FREE", isOn: () => state.pbFrozen, action: () => { state.pbFrozen = !state.pbFrozen; } },
+          { label: "手のポーズ", sub: () => state.handPeace ? "RAISE" : "DEFAULT", isOn: () => state.handPeace, action: () => { state.handPeace = !state.handPeace; } },
+          { label: "戻る", sub: "BACK", next: "root" }
+        ]
+      },
+      sleep: {
+        title: "VR SLEEP",
+        back: "root",
+        items: [
+          { label: "移動固定", sub: () => state.moveLock ? "LOCKED" : "OFF", isOn: () => state.moveLock, action: () => { state.moveLock = !state.moveLock; } },
+          { label: "仰向け睡眠", sub: "ACTION", isOn: () => state.sleepPose === "supine", action: () => { state.sleepPose = state.sleepPose === "supine" ? "stand" : "supine"; state.moveLock = state.sleepPose !== "stand"; } },
+          { label: "横向き睡眠", sub: "ACTION", isOn: () => state.sleepPose === "side", action: () => { state.sleepPose = state.sleepPose === "side" ? "stand" : "side"; state.moveLock = state.sleepPose !== "stand"; } },
+          { label: "明るさ調整", sub: () => `${state.dimmer}%`, isOn: () => state.dimmer > 0, action: () => { dimmerBar.classList.toggle("show"); } },
+          { label: "立ち姿勢", sub: "RESET", isOn: () => state.sleepPose === "stand", action: () => { state.sleepPose = "stand"; state.moveLock = false; } },
+          { label: "戻る", sub: "BACK", next: "root" }
+        ]
+      }
+    };
+
+    function renderRadial() {
+      const menu = MENUS[currentMenu];
+      centerTitle.textContent = menu.title;
+      centerHint.textContent = menu.back ? "CLICK: BACK" : "ESC / R: CLOSE";
+      radialSvg.innerHTML = "";
+
+      const n = menu.items.length;
+      const cx = 210, cy = 210, rIn = 66, rOut = 198;
+      const step = (Math.PI * 2) / n;
+
+      menu.items.forEach((item, i) => {
+        const a0 = -Math.PI / 2 - step / 2 + i * step;
+        const a1 = a0 + step;
+        const mid = (a0 + a1) / 2;
+
+        const x0 = cx + Math.cos(a0) * rIn, y0 = cy + Math.sin(a0) * rIn;
+        const x1 = cx + Math.cos(a0) * rOut, y1 = cy + Math.sin(a0) * rOut;
+        const x2 = cx + Math.cos(a1) * rOut, y2 = cy + Math.sin(a1) * rOut;
+        const x3 = cx + Math.cos(a1) * rIn, y3 = cy + Math.sin(a1) * rIn;
+        const largeArc = step > Math.PI ? 1 : 0;
+
+        const d = `M ${x0} ${y0} L ${x1} ${y1} A ${rOut} ${rOut} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${rIn} ${rIn} 0 ${largeArc} 0 ${x0} ${y0} Z`;
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        path.setAttribute("class", "sector-path" + (item.isOn && item.isOn() ? " is-on" : ""));
+        path.addEventListener("click", () => {
+          if (item.action) item.action();
+          if (item.next) currentMenu = item.next;
+          applyStateToScene();
+          renderRadial();
+        });
+        radialSvg.appendChild(path);
+
+        const rText = (rIn + rOut) * 0.52;
+        const tx = cx + Math.cos(mid) * rText;
+        const ty = cy + Math.sin(mid) * rText;
+
+        const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t1.setAttribute("x", tx); t1.setAttribute("y", ty - 3);
+        t1.setAttribute("class", "sector-label");
+        t1.textContent = item.label;
+        radialSvg.appendChild(t1);
+
+        const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t2.setAttribute("x", tx); t2.setAttribute("y", ty + 13);
+        t2.setAttribute("class", "sector-sub");
+        t2.textContent = typeof item.sub === "function" ? item.sub() : item.sub;
+        radialSvg.appendChild(t2);
+      });
+    }
+
+    function openRadial() { currentMenu = "root"; backdrop.classList.add("open"); renderRadial(); }
+    function closeRadial() { backdrop.classList.remove("open"); }
+    function toggleRadial() { backdrop.classList.contains("open") ? closeRadial() : openRadial(); }
+
+    document.getElementById("btn-toggle-radial").addEventListener("click", toggleRadial);
+    document.getElementById("radial-center").addEventListener("click", () => {
+      const back = MENUS[currentMenu].back;
+      if (back) { currentMenu = back; renderRadial(); } else closeRadial();
+    });
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeRadial(); });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "r" || e.key === "R") toggleRadial();
+      else if (e.key === "Escape") closeRadial();
+    });
+
+    dimSlider.addEventListener("input", () => {
+      state.dimmer = Number(dimSlider.value);
+      document.getElementById("dim-val").textContent = `${state.dimmer}%`;
+      applyStateToScene();
+      if (backdrop.classList.contains("open")) renderRadial();
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // === Animation Loop ===
+    const clock = new THREE.Clock();
+    applyStateToScene();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // PhysBone sway simulation (freezes cleanly when PB Freeze is ON)
+      if (!state.pbFrozen) {
+        ribbonPivot.rotation.z = Math.sin(t * 2.4) * 0.24;
+        ribbonPivot.rotation.x = Math.cos(t * 1.7) * 0.12 + 0.08;
+      }
+
+      // Hand pose arm raise
+      const targetArmZ = state.handPeace ? 2.45 : -0.16;
+      armRPivot.rotation.z += (targetArmZ - armRPivot.rotation.z) * 0.14;
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

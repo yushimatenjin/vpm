@@ -80,7 +80,8 @@ function buildPortalHtml(source, listing) {
           <div class="meta-line mono">Unity ${escapeHtml(latest.unity || "2022.3")} · ${escapeHtml(deps)}</div>
         </div>
         <div class="pkg-actions">
-          <a class="link-btn" href="${escapeHtml(docsLink)}">ドキュメント ↗</a>
+          <a class="link-btn" href="./photo-guide/demo.html">3D デモ (Rキー) ↗</a>
+          <a class="link-btn muted" href="${escapeHtml(docsLink)}">ドキュメント</a>
           <a class="link-btn muted" href="./zips/${escapeHtml(pkgName)}-${escapeHtml(latestVer)}.zip">ZIP (.zip)</a>
         </div>
       </article>`;
