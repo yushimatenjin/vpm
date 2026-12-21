@@ -105,11 +105,13 @@ function buildVrmaGlb(poseName, poseDef) {
   const channels = [];
   const samplers = [];
 
-  // hips translation
-  const hipsPos = poseDef.hipsTranslation || [0, 0.90, 0];
-  const hipsTransAcc = pushFloatArray([...hipsPos, ...hipsPos], "VEC3", 2);
-  samplers.push({ input: timeAcc, interpolation: "LINEAR", output: hipsTransAcc });
-  channels.push({ sampler: samplers.length - 1, target: { node: 0, path: "translation" } });
+  // hips translation (立ちポーズでは省略して VRM 本来の立ち位置・正面を維持)
+  if (poseDef.hipsTranslation) {
+    const hipsPos = poseDef.hipsTranslation;
+    const hipsTransAcc = pushFloatArray([...hipsPos, ...hipsPos], "VEC3", 2);
+    samplers.push({ input: timeAcc, interpolation: "LINEAR", output: hipsTransAcc });
+    channels.push({ sampler: samplers.length - 1, target: { node: 0, path: "translation" } });
+  }
 
   // 各ボーンの回転
   BONES.forEach((b, idx) => {
@@ -163,12 +165,13 @@ function buildVrmaGlb(poseName, poseDef) {
   return Buffer.concat([header, jsonChunkHeader, jsonBuf, binChunkHeader, paddedBin]);
 }
 
-// === 6種の VRMA ポーズ定義 ===
+// === 6種の VRMA ポーズ定義（全ポーズ正面軸を統一） ===
 const POSES = {
   stand: {
-    hipsTranslation: [0, 0.90, 0],
     rotations: {
-      head: [2, -3, 2],
+      hips: [0, 0, 0],
+      spine: [0, 0, 0],
+      head: [0, 0, 0],
       leftUpperArm: [0, 0, -68],
       leftLowerArm: [0, -8, -8],
       rightUpperArm: [0, 0, 68],
@@ -176,25 +179,25 @@ const POSES = {
     }
   },
   selfie: {
-    hipsTranslation: [0, 0.90, 0],
     rotations: {
-      spine: [0, -8, 2],
-      head: [4, 10, -6],
-      leftUpperArm: [0, 0, -64],
-      leftLowerArm: [0, -15, -10],
-      rightUpperArm: [-42, -16, 46],
-      rightLowerArm: [-78, 12, 14]
+      hips: [0, 0, 0],
+      spine: [0, 0, 0],
+      head: [2, 0, -5],
+      leftUpperArm: [0, 0, -66],
+      leftLowerArm: [0, -12, -8],
+      rightUpperArm: [-42, 0, 48],
+      rightLowerArm: [-78, 12, 12]
     }
   },
   sleep_supine: {
     hipsTranslation: [0, 0.14, 0],
     rotations: {
       hips: [-90, 0, 0],
-      head: [6, 8, 4],
+      head: [4, 0, 0],
       leftUpperArm: [8, 0, -58],
       leftLowerArm: [12, -20, -12],
-      rightUpperArm: [10, 0, 56],
-      rightLowerArm: [14, 18, 12],
+      rightUpperArm: [8, 0, 58],
+      rightLowerArm: [12, 20, 12],
       leftUpperLeg: [4, 0, -4],
       rightUpperLeg: [4, 0, 4]
     }
@@ -202,44 +205,47 @@ const POSES = {
   sleep_side_left: {
     hipsTranslation: [0, 0.16, 0],
     rotations: {
-      hips: [-90, 0, 90],
-      spine: [8, 0, 4],
-      head: [10, -8, -6],
-      leftUpperArm: [-28, 0, -42],
-      leftLowerArm: [-48, -20, 0],
+      // X=-90°で仰向けにしてから、体の長軸(ローカルY)で+90°寝返り（正面軸ズレゼロ）
+      hips: [-90, 90, 0],
+      spine: [6, 0, 0],
+      head: [6, 0, -4],
+      leftUpperArm: [-24, 0, -44],
+      leftLowerArm: [-46, -18, 0],
       rightUpperArm: [-18, 0, 52],
-      rightLowerArm: [-42, 18, 0],
-      leftUpperLeg: [-24, 0, -4],
-      leftLowerLeg: [36, 0, 0],
-      rightUpperLeg: [-32, 0, 4],
-      rightLowerLeg: [46, 0, 0]
+      rightLowerArm: [-40, 18, 0],
+      leftUpperLeg: [-22, 0, -4],
+      leftLowerLeg: [34, 0, 0],
+      rightUpperLeg: [-30, 0, 4],
+      rightLowerLeg: [44, 0, 0]
     }
   },
   sleep_side_right: {
     hipsTranslation: [0, 0.16, 0],
     rotations: {
-      hips: [-90, 0, -90],
-      spine: [8, 0, -4],
-      head: [10, 8, 6],
+      // X=-90°で仰向けにしてから、体の長軸(ローカルY)で-90°寝返り（正面軸ズレゼロ）
+      hips: [-90, -90, 0],
+      spine: [6, 0, 0],
+      head: [6, 0, 4],
       leftUpperArm: [-18, 0, -52],
-      leftLowerArm: [-42, -18, 0],
-      rightUpperArm: [-28, 0, 42],
-      rightLowerArm: [-48, 20, 0],
-      leftUpperLeg: [-32, 0, -4],
-      leftLowerLeg: [46, 0, 0],
-      rightUpperLeg: [-24, 0, 4],
-      rightLowerLeg: [36, 0, 0]
+      leftLowerArm: [-40, -18, 0],
+      rightUpperArm: [-24, 0, 44],
+      rightLowerArm: [-46, 18, 0],
+      leftUpperLeg: [-30, 0, -4],
+      leftLowerLeg: [44, 0, 0],
+      rightUpperLeg: [-22, 0, 4],
+      rightLowerLeg: [34, 0, 0]
     }
   },
   sleep_prone: {
     hipsTranslation: [0, 0.14, 0],
     rotations: {
-      hips: [90, 180, 0],
-      head: [-12, 32, 6],
-      leftUpperArm: [-35, 0, -52],
-      leftLowerArm: [-55, -24, 0],
-      rightUpperArm: [-35, 0, 52],
-      rightLowerArm: [-55, 24, 0],
+      // X=-90°で仰向けにしてから、体の長軸(ローカルY)で180°寝返り（頭と足の向きを維持）
+      hips: [-90, 180, 0],
+      head: [-10, 24, 0],
+      leftUpperArm: [-32, 0, -54],
+      leftLowerArm: [-52, -20, 0],
+      rightUpperArm: [-32, 0, 54],
+      rightLowerArm: [-52, 20, 0],
       leftUpperLeg: [4, 0, -4],
       rightUpperLeg: [4, 0, 4]
     }
