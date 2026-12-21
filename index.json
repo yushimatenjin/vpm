@@ -91,7 +91,7 @@
           "documentationUrl": "https://yushimatenjin.github.io/vpm/photo-guide/",
           "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
           "url": "https://yushimatenjin.github.io/vpm/zips/com.yushimatenjin.vr-sleep-0.1.0.zip",
-          "zipSHA256": "9b348228ee2d6ca9a579c20dfd26683fcd3237825d6e9f14e68e49c49787336a",
+          "zipSHA256": "2c8af256f68196e8b6da0b2f3baeaccdf456884c186729d05bf1c7bd20adbfc8",
           "vpmDependencies": {
             "com.vrchat.avatars": ">=3.7.0",
             "nadena.dev.modular-avatar": ">=1.10.0",

@@ -13,9 +13,9 @@ namespace Yushimatenjin.VrSleep.Editor
         private readonly List<VrSleepPoseSlot> _slots = new List<VrSleepPoseSlot>
         {
             new VrSleepPoseSlot { displayName = "仰向け睡眠", autoLockLocomotion = true, lockBodyTracking = true },
-            new VrSleepPoseSlot { displayName = "横向き睡眠", autoLockLocomotion = true, lockBodyTracking = true },
-            new VrSleepPoseSlot { displayName = "うつ伏せ", autoLockLocomotion = true, lockBodyTracking = true },
-            new VrSleepPoseSlot { displayName = "カスタム睡眠", autoLockLocomotion = true, lockBodyTracking = true }
+            new VrSleepPoseSlot { displayName = "横向き睡眠 (左)", autoLockLocomotion = true, lockBodyTracking = true },
+            new VrSleepPoseSlot { displayName = "横向き睡眠 (右)", autoLockLocomotion = true, lockBodyTracking = true },
+            new VrSleepPoseSlot { displayName = "うつ伏せ", autoLockLocomotion = true, lockBodyTracking = true }
         };
 
         [MenuItem("Tools/yushimatenjin/VRC Sleep Support/Setup Wizard", false, 10)]
