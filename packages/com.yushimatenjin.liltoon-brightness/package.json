@@ -1,0 +1,31 @@
+{
+  "name": "com.yushimatenjin.liltoon-brightness",
+  "displayName": "VRC lilToon Brightness",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "VRChat向け lilToon 明るさ調整ツール。アバター内の全 lilToon マテリアルの明るさ下限・上限・モノクロ照明・Unlit化を 0〜100% で一括調整でき、VRChat 内でリアルタイム調整できる Modular Avatar / NDMF 非破壊メニューもワンクリックで組み込めます。",
+  "author": {
+    "name": "yushimatenjin",
+    "url": "https://github.com/yushimatenjin"
+  },
+  "license": "MIT",
+  "licensesUrl": "https://github.com/yushimatenjin/vpm/blob/main/packages/com.yushimatenjin.liltoon-brightness/LICENSE",
+  "documentationUrl": "https://github.com/yushimatenjin/vpm/tree/main/packages/com.yushimatenjin.liltoon-brightness",
+  "changelogUrl": "https://github.com/yushimatenjin/vpm/commits/main",
+  "url": "https://yushimatenjin.github.io/vpm/index.json",
+  "zipSHA256": "",
+  "vpmDependencies": {
+    "com.vrchat.avatars": ">=3.7.0",
+    "nadena.dev.modular-avatar": ">=1.10.0",
+    "nadena.dev.ndmf": ">=1.6.0"
+  },
+  "keywords": [
+    "vrchat",
+    "avatar",
+    "liltoon",
+    "brightness",
+    "lighting",
+    "modular-avatar",
+    "ndmf"
+  ]
+}

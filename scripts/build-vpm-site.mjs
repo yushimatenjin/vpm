@@ -225,7 +225,7 @@ function buildPortalHtml(source, listing) {
       <div class="kicker mono">VRChat Package Manager Repository · ${packageEntries.length} Packages</div>
       <h1>yushimatenjin<br/>VPM Repository</h1>
       <p class="lead">
-        VRChat Creator Companion (VCC) 向けの非破壊ツール群。写真撮影の構図ガイド、アバター操作ギミック、VR睡眠サポートをそれぞれ独立パッケージとして配布しています。
+        VRChat Creator Companion (VCC) 向けの非破壊ツール群。写真撮影の構図ガイド、アバター操作ギミック、VR睡眠サポート、lilToon 明るさ調整ツールをそれぞれ独立パッケージとして配布しています。
       </p>
       <div class="install-bar">
         <a class="vcc-btn" href="${vccUrl}">Add to VCC</a>
